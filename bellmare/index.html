@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>湘南ベルマーレ 編制戦略室｜トレード評価・会議資料作成</title>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f3;
+      --border: #dce3df;
+      --border-strong: #c2cdc7;
+      --text: #111c17;
+      --text-secondary: #46574f;
+      --text-muted: #66786f;
+      --bellmare-green: #007a33;
+      --bellmare-green-hover: #006229;
+      --bellmare-green-soft: #eaf4ee;
+      --bellmare-blue: #003b73;
+      --bellmare-blue-soft: #ebf2f8;
+      --pos: #157347;
+      --pos-bg: #eaf5ef;
+      --warn: #a15c07;
+      --warn-bg: #fdf4e7;
+      --neg: #b42318;
+      --neg-bg: #fdedec;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 1px 2px rgba(17, 28, 23, 0.05);
+      --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--bellmare-blue);
+      outline-offset: 2px;
+    }
+
+    /* Header (3-zone contract) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-wordmark {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--bellmare-green);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .top-nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .top-nav a:hover {
+      color: var(--bellmare-green);
+      border-bottom-color: var(--bellmare-green);
+    }
+
+    .header-cta {
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--bellmare-green);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--bellmare-green-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-subtle);
+      border-color: var(--text-secondary);
+    }
+
+    .btn-blue {
+      background-color: var(--bellmare-blue);
+      color: #ffffff;
+    }
+
+    .btn-blue:hover {
+      background-color: #002b54;
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Hero / Context Bar */
+    .context-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .context-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .context-kicker {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 6px;
+    }
+
+    .context-title {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.3;
+      text-wrap: balance;
+      color: var(--text);
+    }
+
+    .context-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+    }
+
+    .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preset-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-right: 4px;
+    }
+
+    .seg-btn {
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .seg-btn:hover {
+      border-color: var(--bellmare-green);
+      color: var(--text);
+    }
+
+    .seg-btn.active {
+      background: var(--bellmare-green);
+      border-color: var(--bellmare-green);
+      color: #ffffff;
+    }
+
+    /* Workspace Split */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel + .panel {
+      margin-top: 20px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .panel-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-value {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--bellmare-blue);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .text-input,
+    .select-input,
+    .textarea-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      transition: border-color 0.15s ease;
+    }
+
+    .textarea-input {
+      min-height: 84px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .text-input:focus,
+    .select-input:focus,
+    .textarea-input:focus {
+      outline: none;
+      border-color: var(--bellmare-green);
+    }
+
+    /* Position Selector */
+    .pos-group {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .pos-btn {
+      min-height: 40px;
+      padding: 6px 4px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pos-btn.active {
+      background: var(--bellmare-blue);
+      border-color: var(--bellmare-blue);
+      color: #ffffff;
+    }
+
+    /* Sliders */
+    .slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 0 4px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bellmare-green);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bellmare-green);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0;
+    }
+
+    /* KPI Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-box {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .kpi-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-number {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-delta {
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-note {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .tone-pos { color: var(--pos); }
+    .tone-warn { color: var(--warn); }
+    .tone-neg { color: var(--neg); }
+
+    /* Verdict Banner (no thick left border) */
+    .verdict-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      background: var(--surface);
+    }
+
+    .verdict-box.verdict-pos { background: var(--pos-bg); border-color: #b7dfc7; }
+    .verdict-box.verdict-warn { background: var(--warn-bg); border-color: #ecd0a4; }
+    .verdict-box.verdict-neg { background: var(--neg-bg); border-color: #efc1bd; }
+
+    .verdict-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .verdict-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .verdict-meta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .verdict-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    /* Charts & Analysis */
+    .chart-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 0 12px;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 4px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .metric-list {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+
+    .metric-list th,
+    .metric-list td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .metric-list th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .metric-list td.num,
+    .metric-list th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .analysis-text {
+      margin: 14px 0 0;
+      padding: 14px;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Meeting Brief Document Section */
+    .brief-section {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brief-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--bellmare-green);
+    }
+
+    .brief-doc-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brief-doc-meta {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .brief-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .brief-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .brief-block h4 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--bellmare-blue);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brief-block p,
+    .brief-block li {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .brief-block ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .brief-summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+
+    .brief-summary-table th,
+    .brief-summary-table td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+
+    .brief-summary-table th {
+      background: var(--surface-subtle);
+      font-weight: 600;
+      color: var(--text-secondary);
+      width: 34%;
+    }
+
+    .brief-summary-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Comparison Table */
+    .comparison-wrap {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .comp-table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .comp-table th,
+    .comp-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .comp-table th {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      background: var(--surface-subtle);
+    }
+
+    .comp-table td.num,
+    .comp-table th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .inline-feedback {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--bellmare-green);
+      min-height: 20px;
+      margin-top: 8px;
+    }
+
+    /* Mobile & Tablet Responsive */
+    @media (max-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brief-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .top-nav {
+        display: none;
+      }
+
+      .header-inner {
+        padding: 10px 16px;
+        gap: 12px;
+      }
+
+      .brand-wordmark {
+        font-size: 15px;
+      }
+
+      .container {
+        padding: 16px 12px 48px;
+      }
+
+      .context-section,
+      .panel,
+      .brief-section {
+        padding: 16px;
+      }
+
+      .form-grid,
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pos-group {
+        gap: 4px;
+      }
+
+      .btn {
+        min-height: 44px;
+        padding: 8px 14px;
+      }
+
+      .seg-btn {
+        min-height: 42px;
+      }
+
+      .brief-actions {
+        width: 100%;
+      }
+
+      .brief-actions .btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print Stylesheet for Meeting Handout */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+      }
+
+      .site-header,
+      .context-section,
+      .workspace-grid,
+      .brief-actions,
+      .no-print {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .brief-section {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .brief-toolbar {
+        border-bottom: 2px solid #007a33;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-wordmark">湘南ベルマーレ 編制戦略室</a>
+      <nav class="top-nav" aria-label="画面内移動">
+        <a href="#editor">トレード案設定</a>
+        <a href="#squad-eval">戦力強化評価</a>
+        <a href="#finance-eval">経営指標評価</a>
+        <a href="#report">会議資料</a>
+      </nav>
+      <div class="header-cta">
+        <button type="button" class="btn btn-primary" id="headerPrintBtn">資料を印刷 / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="context-section" aria-label="会議準備の概要とシナリオ切替">
+      <div class="context-top">
+        <div>
+          <p class="context-kicker">来シーズン選手編制会議向け · ブラウザ完結型シミュレーション · 外部通信なし</p>
+          <h1 class="context-title">トレード戦略評価 ＆ 編制会議資料作成</h1>
+        </div>
+        <div class="context-actions">
+          <button type="button" class="btn btn-secondary" id="saveCompareBtn">比較リストに追加</button>
+          <button type="button" class="btn btn-ghost" id="resetBtn">初期値に戻す</button>
+        </div>
+      </div>
+      <div class="preset-bar">
+        <div class="preset-group" role="group" aria-label="想定トレード案テンプレート">
+          <span class="preset-label">モデル案:</span>
+          <button type="button" class="seg-btn active" data-preset="attack">案A：前線決定力強化</button>
+          <button type="button" class="seg-btn" data-preset="youth">案B：中盤若返り＆年俸圧縮</button>
+          <button type="button" class="seg-btn" data-preset="defense">案C：最終ライン統率力補強</button>
+          <button type="button" class="seg-btn" data-preset="blank">白紙から作成</button>
+        </div>
+        <div class="preset-label tabular" id="savedCountText">比較候補：0件保存</div>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <!-- LEFT COLUMN: Interactive Inputs & Sliders -->
+      <div id="editor">
+        <section class="panel" aria-labelledby="heading-meta">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-meta">1. 会議案件・方針設定</h2>
+            <span class="panel-sub">交渉前提と評価ウェイト</span>
+          </div>
+          <div class="form-grid">
+            <div class="field field-full">
+              <label class="field-label" for="proposalTitle">案件タイトル</label>
+              <input type="text" id="proposalTitle" class="text-input" placeholder="例：来季前線スピード・決定力強化トレード案" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="partnerClub">相手クラブ名</label>
+              <input type="text" id="partnerClub" class="text-input" placeholder="例：川崎フロンターレ" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="transferWindow">対象ウィンドウ</label>
+              <select id="transferWindow" class="select-input">
+                <option value="オフシーズン（第1登録期間）">オフシーズン（第1登録期間）</option>
+                <option value="夏季（第2登録期間）">夏季（第2登録期間）</option>
+                <option value="来季事前基本合意">来季事前基本合意</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <div class="field-label">
+                <span>会議の評価方針バランス（戦力重視 ↔ 経営重視）</span>
+                <span class="field-value" id="weightReadout">戦力 55% / 経営 45%</span>
+              </div>
+              <div class="slider-wrap">
+                <input type="range" id="weightBalance" min="20" max="80" step="5" value="55" aria-label="戦力強化の重視度（%）" />
+                <div class="slider-scale">
+                  <span>経営指標重視（20/80）</span>
+                  <span>均衡（50/50）</span>
+                  <span>戦力強化重視（80/20）</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="heading-out">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-out">2. 放出選手（OUT）条件</h2>
+            <span class="panel-sub">現行スカッドからの放出対象</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="outName">選手名（または枠名）</label>
+              <input type="text" id="outName" class="text-input" />
+            </div>
+            <div class="field">
+              <span class="field-label">ポジション</span>
+              <div class="pos-group" data-target="outPos" role="group" aria-label="放出選手のポジション">
+                <button type="button" class="pos-btn" data-val="GK">GK</button>
+                <button type="button" class="pos-btn" data-val="CB">CB</button>
+                <button type="button" class="pos-btn" data-val="WB">WB</button>
+                <button type="button" class="pos-btn" data-val="MF">MF</button>
+                <button type="button" class="pos-btn" data-val="FW">FW</button>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-label">
+                <label for="outAge">年齢</label>
+                <span class="field-value" id="outAgeVal">29歳</span>
+              </div>
+              <input type="range" id="outAge" min="18" max="37" step="1" />
+            </div>
+            <div class="field">
+              <div class="field-label">
+                <label for="outSalary">現行年俸</label>
+                <span class="field-value" id="outSalaryVal">3,600万円</span>
+              </div>
+              <input type="range" id="outSalary" min="480" max="10000" step="200" />
+            </div>
+            <div class="field">
+              <div class="field-label">
+                <label for="outFit">湘南スタイル適合度</label>
+                <span class="field-value" id="outFitVal">62</span>
+              </div>
+              <input type="range" id="outFit" min="20" max="98" step="1" />
+            </div>
+            <div class="field">
+              <div class="field-label">
+                <label for="outImpact">現戦力貢献・即戦力値</label>
+                <span class="field-value" id="outImpactVal">64</span>
+              </div>
+              <input type="range" id="outImpact" min="20" max="98" step="1" />
+            </div>
+            <div class="field">
+              <div class="field-label">
+                <label for="outAvailability">稼働率・層厚み維持度</label>
+                <span class="field-value" id="outAvailabilityVal">68</span>
+              </div>
+              <input type="range" id="outAvailability" min="20" max="98" step="1" />
+            </div>
+            <div class="field">
+              <div class="field-label">
+                <label for="outMarketValue">推定市場価値（資産評価）</label>
+                <span class="field-value" id="outMarketValueVal">4,500万円</span>
+              </div>
+              <input type="range" id="outMarketValue" min="500" max="20000" step="500" />
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="heading-in">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-in">3. 獲得選手（IN）条件</h2>
+            <span class="panel-sub">補強ターゲットの評価</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="inName">選手名（または候補枠名）</label>
+              <input type="text" id="inName" class="text-input" />
+            </div>
+            <div class="field">
+              <span class="field-label">ポジション</span>
+              <div class="pos-group" data-target="inPos" role="group" aria-label="獲得選手のポジション">
+                <button type="button" class="pos-btn" data-val="GK">GK</button>
+                <button type="button" class="pos-btn" data-val="CB">CB</button>
+                <button type="button" class="pos-btn" data-val="WB">WB</button>
+                <button type="button" class="pos-btn" data-val="MF">MF</button>
+                <button type="button" class="pos-btn" data-val="FW">FW</button>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-label">
+                <label for="inAge">年齢</label>
+                <span class="field-value" id="inAgeVal">24歳</span>
+              </div>
+              <input type="range" id="inAge" min="18" max="36" step="1" />
+            </div>
+            <div class="field">
+              <div class="field-label">
+                <label for="inSalary">想定年俸</label>
+                <span class="field-value" id="inSalaryVal">2,800万円</span>
+              </div>
+              <input type="range" id="inSalary" min="480" max="10000" step="200" />
+            </div>
+            <div class="field">
+              <div class="field-label">
+                <label for="inFit">湘南スタイル適合度（走力・圧）</label>
+                <span class="field-value" id="inFitVal">82</span>
+              </div>
+              <input type="range" id="inFit" min="20" max="98" step="1" />
+            </div>
+            <div class="field">
+              <div class="field-label">
+                <label for="inImpact">即戦力・決定力/守備力</label>
+                <span class="field-value" id="inImpactVal">78</span>
+              </div>
+              <input type="range" id="inImpact" min="20" max="98" step="1" />
+            </div>
+            <div class="field">
+              <div class="field-label">
+                <label for="inNeed">補強ポジション緊急度</label>
+                <span class="field-value" id="inNeedVal">86</span>
+              </div>
+              <input type="range" id="inNeed" min="20" max="98" step="1" />
+            </div>
+            <div class="field">
+              <div class="field-label">
+                <label for="inAvailability">稼働率・怪我耐性</label>
+                <span class="field-value" id="inAvailabilityVal">80</span>
+              </div>
+              <input type="range" id="inAvailability" min="20" max="98" step="1" />
+            </div>
+            <div class="field">
+              <div class="field-label">
+                <label for="inMarketValue">想定市場価値（リセール含）</label>
+                <span class="field-value" id="inMarketValueVal">7,500万円</span>
+              </div>
+              <input type="range" id="inMarketValue" min="500" max="20000" step="500" />
+            </div>
+            <div class="field">
+              <div class="field-label">
+                <label for="inCommercial">集客・グッズ話題性指数</label>
+                <span class="field-value" id="inCommercialVal">72</span>
+              </div>
+              <input type="range" id="inCommercial" min="10" max="100" step="2" />
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="form-grid">
+            <div class="field field-full">
+              <div class="field-label">
+                <label for="cashDelta">トレード付帯 金銭収支（＋受取 / −支払）</label>
+                <span class="field-value" id="cashDeltaVal">+1,500万円</span>
+              </div>
+              <input type="range" id="cashDelta" min="-12000" max="12000" step="500" />
+              <div class="slider-scale">
+                <span>−12,000万円（支払）</span>
+                <span>0円（等価）</span>
+                <span>＋12,000万円（受取）</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="contractYears">契約年数（獲得側）</label>
+              <select id="contractYears" class="select-input">
+                <option value="1">1年契約</option>
+                <option value="2">2年契約</option>
+                <option value="3" selected>3年契約</option>
+                <option value="4">4年契約</option>
+              </select>
+            </div>
+            <div class="field">
+              <span class="field-label">出場・勝利インセンティブ条項</span>
+              <div class="pos-group" style="grid-template-columns: repeat(2, 1fr);" data-target="incentiveClause">
+                <button type="button" class="pos-btn" data-val="あり">あり（連動抑制）</button>
+                <button type="button" class="pos-btn" data-val="なし">なし（固定）</button>
+              </div>
+            </div>
+            <div class="field field-full">
+              <label class="field-label" for="meetingMemo">編制部長 補足メモ・交渉論点</label>
+              <textarea id="meetingMemo" class="textarea-input" placeholder="現場監督との事前合意事項、怪我履歴の確認状況、移籍金分割払い条件などを記入..."></textarea>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: Real-Time Dual Evaluation -->
+      <div id="evaluation">
+        <section class="panel" aria-labelledby="heading-summary">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-summary">総合評価サマリー</h2>
+            <span class="panel-sub" id="clubSummaryTag">対戦・交渉軸の2視点判定</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">① 戦力強化評価</div>
+              <div class="kpi-main">
+                <span class="kpi-number" id="kpiSquadScore">78.4</span>
+                <span class="kpi-delta" id="kpiSquadDelta">+14.2 pt</span>
+              </div>
+              <div class="kpi-note" id="kpiSquadNote">評価ランク A · 補強優先度合致</div>
+            </div>
+
+            <div class="kpi-box">
+              <div class="kpi-label">② 経営指標改善評価</div>
+              <div class="kpi-main">
+                <span class="kpi-number" id="kpiFinanceScore">74.0</span>
+                <span class="kpi-delta" id="kpiCashImpact">+2,920万円</span>
+              </div>
+              <div class="kpi-note" id="kpiFinanceNote">評価ランク A · 初年度キャッシュ改善</div>
+            </div>
+          </div>
+
+          <div class="verdict-box verdict-pos" id="verdictBox">
+            <div class="verdict-head">
+              <span class="verdict-title" id="verdictTitle">総合判定：承認推奨（総合 76.4点）</span>
+              <span class="verdict-meta" id="verdictMeta">戦力55% / 経営45% 加重</span>
+            </div>
+            <p class="verdict-desc" id="verdictDesc"></p>
+          </div>
+        </section>
+
+        <!-- Perspective 1: Squad Strengthening -->
+        <section class="panel" id="squad-eval" aria-labelledby="heading-squad">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-squad">① 戦力強化の視点</h2>
+            <span class="panel-sub">放出(OUT) vs 獲得(IN) の5軸比較</span>
+          </div>
+
+          <div class="chart-box">
+            <svg id="radarSvg" width="320" height="270" viewBox="0 0 320 270" role="img" aria-label="戦力5軸レーダーチャート"></svg>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background: #007a33;"></span>獲得選手（IN）</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: #64748b;"></span>放出選手（OUT）</span>
+            </div>
+          </div>
+
+          <table class="metric-list">
+            <thead>
+              <tr>
+                <th>戦力評価項目</th>
+                <th class="num">OUT</th>
+                <th class="num">IN</th>
+                <th class="num">変化・評価</th>
+              </tr>
+            </thead>
+            <tbody id="squadTableBody"></tbody>
+          </table>
+
+          <p class="analysis-text" id="squadCommentary"></p>
+        </section>
+
+        <!-- Perspective 2: Business & Financial Metrics -->
+        <section class="panel" id="finance-eval" aria-labelledby="heading-finance">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-finance">② 経営指標改善の視点</h2>
+            <span class="panel-sub">P/L・キャッシュ・資産価値の試算（単位：万円）</span>
+          </div>
+
+          <div class="chart-box">
+            <svg id="financeSvg" width="460" height="220" viewBox="0 0 460 220" style="max-width: 100%; height: auto;" role="img" aria-label="経営指標インパクト棒グラフ"></svg>
+          </div>
+
+          <table class="metric-list">
+            <thead>
+              <tr>
+                <th>経営指標（来季・中期見込）</th>
+                <th class="num">試算金額 / 指標</th>
+                <th class="num">判定</th>
+              </tr>
+            </thead>
+            <tbody id="financeTableBody"></tbody>
+          </table>
+
+          <p class="analysis-text" id="financeCommentary"></p>
+        </section>
+      </div>
+    </div>
+
+    <!-- MEETING DOCUMENT PREVIEW & EXPORT -->
+    <section class="brief-section" id="report" aria-labelledby="heading-report">
+      <div class="brief-toolbar">
+        <div>
+          <h2 class="brief-doc-title" id="reportTitle">来シーズン選手編制会議 提出資料</h2>
+          <p class="brief-doc-meta" id="reportSubtitle"></p>
+        </div>
+        <div class="brief-actions">
+          <button type="button" class="btn btn-primary" id="printReportBtn">印刷 / PDF保存</button>
+          <button type="button" class="btn btn-blue" id="copyReportBtn">議事用テキストをコピー</button>
+          <button type="button" class="btn btn-secondary" id="downloadReportBtn">HTML資料をダウンロード</button>
+        </div>
+      </div>
+
+      <div id="feedbackMsg" class="inline-feedback no-print" aria-live="polite"></div>
+
+      <table class="brief-summary-table">
+        <tbody id="reportOverviewBody"></tbody>
+      </table>
+
+      <div class="brief-grid">
+        <div class="brief-block">
+          <h4>① 戦力強化評価サマリー</h4>
+          <div id="reportSquadBody"></div>
+        </div>
+        <div class="brief-block">
+          <h4>② 経営指標改善サマリー</h4>
+          <div id="reportFinanceBody"></div>
+        </div>
+      </div>
+
+      <div class="brief-block" style="margin-top: 22px;">
+        <h4>編制部長 決裁提案・会議確認事項</h4>
+        <p id="reportMemoBody"></p>
+      </div>
+
+      <div class="comparison-wrap no-print">
+        <div class="panel-header" style="margin-bottom: 12px;">
+          <h3 class="panel-title">保存済みトレード案 比較一覧（会議検討用）</h3>
+          <button type="button" class="btn btn-ghost" id="clearCompareBtn" style="min-height: 34px; padding: 4px 10px; font-size: 12.5px;">一覧をクリア</button>
+        </div>
+        <div class="table-scroll">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th>案件名 / 相手クラブ</th>
+                <th>放出 → 獲得</th>
+                <th class="num">戦力強化</th>
+                <th class="num">経営改善</th>
+                <th class="num">初年度CF影響</th>
+                <th>推奨判定</th>
+                <th class="no-print">操作</th>
+              </tr>
+            </thead>
+            <tbody id="compareTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "bellmare_trade_state_v1";
+      var COMPARE_KEY = "bellmare_saved_proposals_v1";
+
+      var PRESETS = {
+        attack: {
+          proposalTitle: "2027シーズン 前線決定力・スプリント力強化トレード案",
+          partnerClub: "川崎フロンターレ",
+          transferWindow: "オフシーズン（第1登録期間）",
+          weightBalance: 60,
+          outName: "選手A（ローテーションCB）",
+          outPos: "CB",
+          outAge: 29,
+          outSalary: 3600,
+          outFit: 64,
+          outImpact: 63,
+          outAvailability: 70,
+          outMarketValue: 4500,
+          inName: "選手B（裏抜け型FW/WG）",
+          inPos: "FW",
+          inAge: 24,
+          inSalary: 2800,
+          inFit: 85,
+          inImpact: 80,
+          inNeed: 90,
+          inAvailability: 82,
+          inMarketValue: 8200,
+          inCommercial: 76,
+          cashDelta: 1500,
+          contractYears: "3",
+          incentiveClause: "あり",
+          meetingMemo: "最優先課題である得点力・カウンター推進力の底上げを目的とした案件。監督ともスプリント指標で適合確認済み。固定年俸を抑えつつ出場・得点インセンティブで契約設計する方針。"
+        },
+        youth: {
+          proposalTitle: "中盤の世代交代および人件費構造最適化トレード案",
+          partnerClub: "名古屋グランパス",
+          transferWindow: "オフシーズン（第1登録期間）",
+          weightBalance: 45,
+          outName: "選手C（ベテランIH）",
+          outPos: "MF",
+          outAge: 32,
+          outSalary: 5400,
+          outFit: 72,
+          outImpact: 74,
+          outAvailability: 65,
+          outMarketValue: 3500,
+          inName: "選手D（U-23 ボランチ）",
+          inPos: "MF",
+          inAge: 21,
+          inSalary: 1600,
+          inFit: 80,
+          inImpact: 67,
+          inNeed: 78,
+          inAvailability: 88,
+          inMarketValue: 7800,
+          inCommercial: 64,
+          cashDelta: 2500,
+          contractYears: "4",
+          incentiveClause: "あり",
+          meetingMemo: "高騰していた中盤の人件費を年間3,800万円圧縮し、3年後の海外・国内メガクラブへの移籍金獲得を見込める21歳を確保する中長期投資案。"
+        },
+        defense: {
+          proposalTitle: "最終ライン統率力・セットプレー守備再建トレード案",
+          partnerClub: "セレッソ大阪",
+          transferWindow: "夏季（第2登録期間）",
+          weightBalance: 70,
+          outName: "選手E（若手サイドバック）",
+          outPos: "WB",
+          outAge: 23,
+          outSalary: 1400,
+          outFit: 68,
+          outImpact: 58,
+          outAvailability: 74,
+          outMarketValue: 4000,
+          inName: "選手F（対人・空中戦強いCB）",
+          inPos: "CB",
+          inAge: 27,
+          inSalary: 4000,
+          inFit: 76,
+          inImpact: 86,
+          inNeed: 92,
+          inAvailability: 84,
+          inMarketValue: 7000,
+          inCommercial: 70,
+          cashDelta: -2000,
+          contractYears: "3",
+          incentiveClause: "なし",
+          meetingMemo: "失点数の改善とJ1残留・上位進出を最優先する戦力重視案。年俸と付帯移籍金は増加するが、勝点増による順位賞金・観客動員維持で回収可能かを経営側と詰める。"
+        },
+        blank: {
+          proposalTitle: "新規トレード検討案",
+          partnerClub: "交渉対象クラブ",
+          transferWindow: "オフシーズン（第1登録期間）",
+          weightBalance: 50,
+          outName: "放出候補選手",
+          outPos: "MF",
+          outAge: 27,
+          outSalary: 2400,
+          outFit: 60,
+          outImpact: 60,
+          outAvailability: 70,
+          outMarketValue: 3000,
+          inName: "獲得候補選手",
+          inPos: "FW",
+          inAge: 24,
+          inSalary: 2400,
+          inFit: 70,
+          inImpact: 70,
+          inNeed: 70,
+          inAvailability: 75,
+          inMarketValue: 4000,
+          inCommercial: 55,
+          cashDelta: 0,
+          contractYears: "3",
+          incentiveClause: "あり",
+          meetingMemo: "会議で提示する前提条件・交渉ポイントをここに入力してください。"
+        }
+      };
+
+      var state = cloneObj(PRESETS.attack);
+      var activePreset = "attack";
+      var savedProposals = [];
+
+      function cloneObj(o) {
+        return JSON.parse(JSON.stringify(o));
+      }
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function formatYen(man) {
+        var rounded = Math.round(man);
+        var sign = rounded > 0 ? "+" : (rounded < 0 ? "−" : "");
+        return sign + Math.abs(rounded).toLocaleString("ja-JP") + "万円";
+      }
+
+      function formatYenPlain(man) {
+        return Math.round(man).toLocaleString("ja-JP") + "万円";
+      }
+
+      function getRank(score) {
+        if (score >= 82) return "S";
+        if (score >= 70) return "A";
+        if (score >= 56) return "B";
+        return "C";
+      }
+
+      function ageScore(age) {
+        // Peak sustainability curve for Bellmare high-intensity style (21-26 highest)
+        if (age <= 20) return 82;
+        if (age <= 25) return 92 - Math.abs(23 - age) * 2;
+        if (age <= 28) return 82 - (age - 25) * 4;
+        if (age <= 32) return 70 - (age - 28) * 7;
+        return Math.max(25, 42 - (age - 32) * 5);
+      }
+
+      function evaluateTrade(s) {
+        var outAgePts = ageScore(s.outAge);
+        var inAgePts = ageScore(s.inAge);
+
+        // 1. Squad Strengthening Score (0 - 100)
+        // Baseline of OUT player performance
+        var outBase = s.outFit * 0.32 + s.outImpact * 0.34 + s.outAvailability * 0.20 + outAgePts * 0.14;
+        var inBase = s.inFit * 0.28 + s.inImpact * 0.30 + s.inNeed * 0.20 + s.inAvailability * 0.12 + inAgePts * 0.10;
+
+        var squadDelta = inBase - outBase;
+        var squadScore = clamp(55 + squadDelta * 1.15 + (s.inNeed - 60) * 0.25, 18, 97);
+
+        // 2. Financial & Business Metrics
+        // Annual wage delta (positive = saved money)
+        var wageSaving = s.outSalary - s.inSalary;
+        // Incentive discount risk shield (if incentive clause is used, effective fixed risk drops ~8% of salary)
+        var incentiveShield = s.incentiveClause === "あり" ? Math.round(s.inSalary * 0.08) : 0;
+        // Commercial uplift (ticket + merchandise + sponsorship appeal estimated in 万円/year)
+        var commercialUplift = Math.round((s.inCommercial - 50) * 28);
+        // Net Year-1 Cash Flow Impact (万円)
+        var year1CashImpact = wageSaving + s.cashDelta + commercialUplift + incentiveShield;
+        // Asset Value Change (Market Value IN - OUT)
+        var assetValueDelta = s.inMarketValue - s.outMarketValue;
+
+        var years = parseInt(s.contractYears, 10) || 3;
+        // 3-year cumulative financial impact (wage savings * min(years,3) + cashDelta + commercial*3 + 50% of asset value delta)
+        var horizon = Math.min(years, 3);
+        var threeYearImpact = (wageSaving + commercialUplift + incentiveShield) * horizon + s.cashDelta + Math.round(assetValueDelta * 0.5);
+
+        // Assume Bellmare baseline annual player payroll ~ 160,000万円 (16億円), revenue ~ 320,000万円 (32億円)
+        var payrollRatioDelta = -((wageSaving + incentiveShield) / 320000) * 100;
+
+        // Financial Score (0 - 100)
+        var financeScore = clamp(
+          54 + (year1CashImpact / 350) + (assetValueDelta / 500) + (s.inCommercial - 55) * 0.15,
+          15,
+          97
+        );
+
+        // Weighted Total Score
+        var wSquad = s.weightBalance / 100;
+        var wFinance = 1 - wSquad;
+        var totalScore = squadScore * wSquad + financeScore * wFinance;
+
+        var verdict = {
+          level: "warn",
+          label: "条件付き検討",
+          actionHint: "一部条件（付帯移籍金または年俸配分）の再交渉を推奨"
+        };
+
+        if (totalScore >= 72 && squadScore >= 60 && financeScore >= 55) {
+          verdict = {
+            level: "pos",
+            label: "承認推奨",
+            actionHint: "戦力・経営の両面で編制方針に合致。交渉推進を推奨"
+          };
+        } else if (totalScore < 54 || squadScore < 45 || financeScore < 40) {
+          verdict = {
+            level: "neg",
+            label: "再交渉要 / 見送り検討",
+            actionHint: "戦力または財務への負荷が大きく、条件見直しが必要"
+          };
+        }
+
+        return {
+          outAgePts: Math.round(outAgePts),
+          inAgePts: Math.round(inAgePts),
+          outBase: outBase,
+          inBase: inBase,
+          squadDelta: squadDelta,
+          squadScore: squadScore,
+          squadRank: getRank(squadScore),
+          wageSaving: wageSaving,
+          incentiveShield: incentiveShield,
+          commercialUplift: commercialUplift,
+          year1CashImpact: year1CashImpact,
+          assetValueDelta: assetValueDelta,
+          threeYearImpact: threeYearImpact,
+          payrollRatioDelta: payrollRatioDelta,
+          financeScore: financeScore,
+          financeRank: getRank(financeScore),
+          totalScore: totalScore,
+          verdict: verdict
+        };
+      }
+
+      function renderRadarChart(s, ev) {
+        var svg = document.getElementById("radarSvg");
+        var cx = 160;
+        var cy = 140;
+        var r = 92;
+        var axes = [
+          { label: "スタイル適合", out: s.outFit, inn: s.inFit },
+          { label: "即戦力・決定力", out: s.outImpact, inn: s.inImpact },
+          { label: "補強優先度", out: 55, inn: s.inNeed },
+          { label: "稼働・層厚み", out: s.outAvailability, inn: s.inAvailability },
+          { label: "年齢・持続性", out: ev.outAgePts, inn: ev.inAgePts }
+        ];
+
+        var parts = [];
+        // Grid rings
+        [0.25, 0.5, 0.75, 1].forEach(function (scale) {
+          var pts = [];
+          for (var i = 0; i < 5; i++) {
+            var angle = (-Math.PI / 2) + (i * 2 * Math.PI / 5);
+            pts.push((cx + Math.cos(angle) * r * scale).toFixed(1) + "," + (cy + Math.sin(angle) * r * scale).toFixed(1));
+          }
+          parts.push('<polygon points="' + pts.join(" ") + '" fill="none" stroke="#dce3df" stroke-width="1" />');
+        });
+
+        // Axis lines & labels
+        axes.forEach(function (ax, i) {
+          var angle = (-Math.PI / 2) + (i * 2 * Math.PI / 5);
+          var x2 = cx + Math.cos(angle) * r;
+          var y2 = cy + Math.sin(angle) * r;
+          parts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#dce3df" stroke-width="1" />');
+
+          var lx = cx + Math.cos(angle) * (r + 22);
+          var ly = cy + Math.sin(angle) * (r + 18);
+          var anchor = "middle";
+          if (Math.cos(angle) > 0.3) anchor = "start";
+          else if (Math.cos(angle) < -0.3) anchor = "end";
+          parts.push('<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="' + anchor + '" font-size="11.5" font-weight="600" fill="#46574f">' + ax.label + '</text>');
+        });
+
+        function polyPoints(key) {
+          return axes.map(function (ax, i) {
+            var angle = (-Math.PI / 2) + (i * 2 * Math.PI / 5);
+            var ratio = clamp(ax[key], 0, 100) / 100;
+            return (cx + Math.cos(angle) * r * ratio).toFixed(1) + "," + (cy + Math.sin(angle) * r * ratio).toFixed(1);
+          }).join(" ");
+        }
+
+        // OUT polygon
+        parts.push('<polygon points="' + polyPoints("out") + '" fill="rgba(100, 116, 139, 0.18)" stroke="#64748b" stroke-width="2" />');
+        // IN polygon
+        parts.push('<polygon points="' + polyPoints("inn") + '" fill="rgba(0, 122, 51, 0.22)" stroke="#007a33" stroke-width="2.5" />');
+
+        svg.innerHTML = parts.join("");
+      }
+
+      function renderFinanceChart(s, ev) {
+        var svg = document.getElementById("financeSvg");
+        var items = [
+          { label: "年俸削減/増", val: ev.wageSaving + ev.incentiveShield },
+          { label: "移籍金収支", val: s.cashDelta },
+          { label: "興行・グッズ", val: ev.commercialUplift },
+          { label: "資産価値増減", val: ev.assetValueDelta },
+          { label: "初年度純CF", val: ev.year1CashImpact }
+        ];
+
+        var maxAbs = Math.max(3000, Math.max.apply(null, items.map(function (d) { return Math.abs(d.val); })));
+        var zeroY = 112;
+        var maxH = 74;
+        var colW = 86;
+        var startX = 24;
+
+        var parts = [];
+        parts.push('<line x1="12" y1="' + zeroY + '" x2="448" y2="' + zeroY + '" stroke="#94a3b8" stroke-width="1.2" />');
+
+        items.forEach(function (item, idx) {
+          var x = startX + idx * colW;
+          var barW = 46;
+          var h = Math.max(3, (Math.abs(item.val) / maxAbs) * maxH);
+          var isPos = item.val >= 0;
+          var y = isPos ? (zeroY - h) : zeroY;
+          var fill = idx === 4 ? (isPos ? "#003b73" : "#b42318") : (isPos ? "#007a33" : "#b42318");
+
+          parts.push('<rect x="' + (x + 12) + '" y="' + y.toFixed(1) + '" width="' + barW + '" height="' + h.toFixed(1) + '" rx="4" fill="' + fill + '" />');
+
+          var valY = isPos ? (y - 6) : (y + h + 13);
+          parts.push('<text x="' + (x + 35) + '" y="' + valY.toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + fill + '">' + formatYen(item.val) + '</text>');
+          parts.push('<text x="' + (x + 35) + '" y="208" text-anchor="middle" font-size="11.5" font-weight="600" fill="#46574f">' + item.label + '</text>');
+        });
+
+        svg.innerHTML = parts.join("");
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function updateUI() {
+        var s = state;
+        var ev = evaluateTrade(s);
+
+        // Sync inputs
+        document.getElementById("proposalTitle").value = s.proposalTitle;
+        document.getElementById("partnerClub").value = s.partnerClub;
+        document.getElementById("transferWindow").value = s.transferWindow;
+        document.getElementById("weightBalance").value = s.weightBalance;
+        document.getElementById("weightReadout").textContent = "戦力 " + s.weightBalance + "% / 経営 " + (100 - s.weightBalance) + "%";
+
+        document.getElementById("outName").value = s.outName;
+        document.getElementById("outAge").value = s.outAge;
+        document.getElementById("outAgeVal").textContent = s.outAge + "歳";
+        document.getElementById("outSalary").value = s.outSalary;
+        document.getElementById("outSalaryVal").textContent = formatYenPlain(s.outSalary);
+        document.getElementById("outFit").value = s.outFit;
+        document.getElementById("outFitVal").textContent = s.outFit;
+        document.getElementById("outImpact").value = s.outImpact;
+        document.getElementById("outImpactVal").textContent = s.outImpact;
+        document.getElementById("outAvailability").value = s.outAvailability;
+        document.getElementById("outAvailabilityVal").textContent = s.outAvailability;
+        document.getElementById("outMarketValue").value = s.outMarketValue;
+        document.getElementById("outMarketValueVal").textContent = formatYenPlain(s.outMarketValue);
+
+        document.getElementById("inName").value = s.inName;
+        document.getElementById("inAge").value = s.inAge;
+        document.getElementById("inAgeVal").textContent = s.inAge + "歳";
+        document.getElementById("inSalary").value = s.inSalary;
+        document.getElementById("inSalaryVal").textContent = formatYenPlain(s.inSalary);
+        document.getElementById("inFit").value = s.inFit;
+        document.getElementById("inFitVal").textContent = s.inFit;
+        document.getElementById("inImpact").value = s.inImpact;
+        document.getElementById("inImpactVal").textContent = s.inImpact;
+        document.getElementById("inNeed").value = s.inNeed;
+        document.getElementById("inNeedVal").textContent = s.inNeed;
+        document.getElementById("inAvailability").value = s.inAvailability;
+        document.getElementById("inAvailabilityVal").textContent = s.inAvailability;
+        document.getElementById("inMarketValue").value = s.inMarketValue;
+        document.getElementById("inMarketValueVal").textContent = formatYenPlain(s.inMarketValue);
+        document.getElementById("inCommercial").value = s.inCommercial;
+        document.getElementById("inCommercialVal").textContent = s.inCommercial;
+
+        document.getElementById("cashDelta").value = s.cashDelta;
+        document.getElementById("cashDeltaVal").textContent = formatYen(s.cashDelta);
+        document.getElementById("contractYears").value = s.contractYears;
+        document.getElementById("meetingMemo").value = s.meetingMemo;
+
+        // Sync button groups (outPos, inPos, incentiveClause)
+        document.querySelectorAll(".pos-group").forEach(function (grp) {
+          var target = grp.getAttribute("data-target");
+          grp.querySelectorAll(".pos-btn").forEach(function (btn) {
+            btn.classList.toggle("active", btn.getAttribute("data-val") === s[target]);
+          });
+        });
+
+        // Summary KPIs
+        document.getElementById("kpiSquadScore").textContent = ev.squadScore.toFixed(1);
+        var sqSign = ev.squadDelta >= 0 ? "+" : "−";
+        var sqDeltaEl = document.getElementById("kpiSquadDelta");
+        sqDeltaEl.textContent = sqSign + Math.abs(ev.squadDelta).toFixed(1) + " pt";
+        sqDeltaEl.className = "kpi-delta " + (ev.squadDelta >= 0 ? "tone-pos" : "tone-neg");
+        document.getElementById("kpiSquadNote").textContent = "評価ランク " + ev.squadRank + " · " + (ev.squadDelta >= 5 ? "純増効果あり" : ev.squadDelta >= 0 ? "微増・均衡" : "戦力低下リスク");
+
+        document.getElementById("kpiFinanceScore").textContent = ev.financeScore.toFixed(1);
+        var cfEl = document.getElementById("kpiCashImpact");
+        cfEl.textContent = formatYen(ev.year1CashImpact);
+        cfEl.className = "kpi-delta " + (ev.year1CashImpact >= 0 ? "tone-pos" : "tone-neg");
+        document.getElementById("kpiFinanceNote").textContent = "評価ランク " + ev.financeRank + " · 3年累積 " + formatYen(ev.threeYearImpact);
+
+        // Verdict Banner
+        var vBox = document.getElementById("verdictBox");
+        vBox.className = "verdict-box verdict-" + ev.verdict.level;
+        document.getElementById("verdictTitle").textContent = "総合判定：" + ev.verdict.label + "（総合 " + ev.totalScore.toFixed(1) + "点）";
+        document.getElementById("verdictMeta").textContent = "戦力" + s.weightBalance + "% / 経営" + (100 - s.weightBalance) + "% 加重";
+        document.getElementById("verdictDesc").textContent = ev.verdict.actionHint + "。対象：" + s.outName + "（" + s.outPos + "） ⇄ " + s.inName + "（" + s.inPos + "）。";
+        document.getElementById("clubSummaryTag").textContent = "相手：" + (s.partnerClub || "未設定") + " · " + s.transferWindow;
+
+        // Radar & Squad Table
+        renderRadarChart(s, ev);
+        var ageDiff = s.inAge - s.outAge;
+        var fitDiff = s.inFit - s.outFit;
+        var impDiff = s.inImpact - s.outImpact;
+        var availDiff = s.inAvailability - s.outAvailability;
+
+        var squadRows = [
+          {
+            name: "スタイル適合度（走力・プレス）",
+            outV: s.outFit,
+            inV: s.inFit,
+            diff: (fitDiff >= 0 ? "+" : "−") + Math.abs(fitDiff) + " pt",
+            tone: fitDiff >= 0 ? "tone-pos" : "tone-neg"
+          },
+          {
+            name: "即戦力・決定力/守備力",
+            outV: s.outImpact,
+            inV: s.inImpact,
+            diff: (impDiff >= 0 ? "+" : "−") + Math.abs(impDiff) + " pt",
+            tone: impDiff >= 0 ? "tone-pos" : "tone-neg"
+          },
+          {
+            name: "稼働率・怪我耐性",
+            outV: s.outAvailability,
+            inV: s.inAvailability,
+            diff: (availDiff >= 0 ? "+" : "−") + Math.abs(availDiff) + " pt",
+            tone: availDiff >= 0 ? "tone-pos" : "tone-neg"
+          },
+          {
+            name: "年齢構成（若返り幅）",
+            outV: s.outAge + "歳",
+            inV: s.inAge + "歳",
+            diff: (ageDiff <= 0 ? "−" : "+") + Math.abs(ageDiff) + "歳" + (ageDiff <= 0 ? "（若返り）" : "（高齢化）"),
+            tone: ageDiff <= 0 ? "tone-pos" : "tone-warn"
+          },
+          {
+            name: "補強優先ポジション緊急度",
+            outV: s.outPos,
+            inV: s.inPos + " (" + s.inNeed + ")",
+            diff: s.inNeed >= 75 ? "最優先帯に合致" : "補完枠",
+            tone: s.inNeed >= 75 ? "tone-pos" : ""
+          }
+        ];
+
+        document.getElementById("squadTableBody").innerHTML = squadRows.map(function (r) {
+          return '<tr><td>' + escapeHtml(r.name) + '</td><td class="num">' + escapeHtml(r.outV) + '</td><td class="num">' + escapeHtml(r.inV) + '</td><td class="num ' + r.tone + '">' + escapeHtml(r.diff) + '</td></tr>';
+        }).join("");
+
+        var squadComment = "【戦力所見】" + s.outPos + "から" + s.inPos + "への人員入替により、戦術適合度は" + (fitDiff >= 0 ? "+" + fitDiff : fitDiff) + "pt、即戦力値は" + (impDiff >= 0 ? "+" + impDiff : impDiff) + "pt変化します。";
+        if (ageDiff <= -3) {
+          squadComment += "平均年齢が" + Math.abs(ageDiff) + "歳若返ることで、90分を通じたハイプレス強度と中長期の戦力持続性が向上します。";
+        } else if (ageDiff >= 3) {
+          squadComment += "年齢が" + ageDiff + "歳上昇するため、連戦時のターンオーバー要員確保と併せて運用計画の確認が必要です。";
+        } else {
+          squadComment += "年齢構成のバランスを維持しつつ、ポジション課題の解決に寄与する構成です。";
+        }
+        document.getElementById("squadCommentary").textContent = squadComment;
+
+        // Finance Chart & Table
+        renderFinanceChart(s, ev);
+        var finRows = [
+          {
+            label: "年俸差額（人件費削減／増加）",
+            val: formatYen(ev.wageSaving),
+            status: ev.wageSaving >= 0 ? "固定費圧縮" : "人件費増加",
+            tone: ev.wageSaving >= 0 ? "tone-pos" : "tone-warn"
+          },
+          {
+            label: "インセンティブ条項による固定費抑制",
+            val: formatYen(ev.incentiveShield),
+            status: s.incentiveClause === "あり" ? "変動費化適用" : "固定契約",
+            tone: s.incentiveClause === "あり" ? "tone-pos" : ""
+          },
+          {
+            label: "トレード付帯 金銭収支",
+            val: formatYen(s.cashDelta),
+            status: s.cashDelta >= 0 ? "キャッシュ獲得" : "初期投資支出",
+            tone: s.cashDelta >= 0 ? "tone-pos" : "tone-warn"
+          },
+          {
+            label: "集客・グッズ等 年間増収見込",
+            val: formatYen(ev.commercialUplift),
+            status: ev.commercialUplift >= 0 ? "事業収益プラス" : "波及限定",
+            tone: ev.commercialUplift >= 0 ? "tone-pos" : "tone-neg"
+          },
+          {
+            label: "初年度 純キャッシュフロー影響",
+            val: formatYen(ev.year1CashImpact),
+            status: ev.year1CashImpact >= 0 ? "黒字改善" : "資金持ち出し",
+            tone: ev.year1CashImpact >= 0 ? "tone-pos" : "tone-neg"
+          },
+          {
+            label: "保有選手 市場価値純増減（資産）",
+            val: formatYen(ev.assetValueDelta),
+            status: ev.assetValueDelta >= 0 ? "資産価値向上" : "資産減少",
+            tone: ev.assetValueDelta >= 0 ? "tone-pos" : "tone-neg"
+          },
+          {
+            label: "人件費対売上高比率 改善幅（目安）",
+            val: (ev.payrollRatioDelta <= 0 ? "−" : "+") + Math.abs(ev.payrollRatioDelta).toFixed(2) + " pt",
+            status: ev.payrollRatioDelta <= 0 ? "財務健全化" : "人件費率上昇",
+            tone: ev.payrollRatioDelta <= 0 ? "tone-pos" : "tone-warn"
+          }
+        ];
+
+        document.getElementById("financeTableBody").innerHTML = finRows.map(function (r) {
+          return '<tr><td>' + escapeHtml(r.label) + '</td><td class="num ' + r.tone + '">' + escapeHtml(r.val) + '</td><td class="num ' + r.tone + '">' + escapeHtml(r.status) + '</td></tr>';
+        }).join("");
+
+        var finComment = "【経営所見】初年度の純キャッシュフロー影響は" + formatYen(ev.year1CashImpact) + "、保有選手の市場価値純増減は" + formatYen(ev.assetValueDelta) + "と試算されます。";
+        if (ev.threeYearImpact >= 0) {
+          finComment += s.contractYears + "年契約ベースの中期3年間累積効果は" + formatYen(ev.threeYearImpact) + "となり、J1クラブライセンス基準・財務健全化にプラス寄与します。";
+        } else {
+          finComment += "短期・中期ともに資金持ち出し（" + formatYen(ev.threeYearImpact) + "）が先行するため、勝点増加に伴う順位賞金・入場者増での回収前提を会議で確認すべきです。";
+        }
+        document.getElementById("financeCommentary").textContent = finComment;
+
+        // Update Formal Meeting Brief Section
+        renderMeetingBrief(s, ev, squadComment, finComment);
+        renderComparisonTable();
+        persistCurrentState();
+      }
+
+      function renderMeetingBrief(s, ev, squadComment, finComment) {
+        var today = new Date();
+        var dateStr = today.getFullYear() + "年" + (today.getMonth() + 1) + "月" + today.getDate() + "日";
+        document.getElementById("reportTitle").textContent = "来シーズン選手編制会議 資料：" + (s.proposalTitle || "トレード戦略評価案");
+        document.getElementById("reportSubtitle").textContent = "起案：湘南ベルマーレ 編制部長 · 作成日：" + dateStr + " · 対象ウィンドウ：" + s.transferWindow;
+
+        var overviewRows = [
+          ["相手クラブ／スキーム", escapeHtml(s.partnerClub || "未設定") + "（" + escapeHtml(s.outPos) + "放出 ⇄ " + escapeHtml(s.inPos) + "獲得）"],
+          ["放出選手（OUT）", escapeHtml(s.outName) + " · " + s.outAge + "歳 · 現行年俸 " + formatYenPlain(s.outSalary) + " · 推定市場価値 " + formatYenPlain(s.outMarketValue)],
+          ["獲得選手（IN）", escapeHtml(s.inName) + " · " + s.inAge + "歳 · 想定年俸 " + formatYenPlain(s.inSalary) + "（" + s.contractYears + "年契約／インセンティブ" + s.incentiveClause + "）· 市場価値 " + formatYenPlain(s.inMarketValue)],
+          ["トレード付帯金銭条件", formatYen(s.cashDelta) + "（＋受取 / −支払）"],
+          ["総合判定（評価方針）", "<strong>" + escapeHtml(ev.verdict.label) + "</strong>（総合 " + ev.totalScore.toFixed(1) + "点｜戦力 " + s.weightBalance + "%・経営 " + (100 - s.weightBalance) + "%）"]
+        ];
+
+        document.getElementById("reportOverviewBody").innerHTML = overviewRows.map(function (r) {
+          return "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td></tr>";
+        }).join("");
+
+        document.getElementById("reportSquadBody").innerHTML =
+          "<p><strong>評価スコア：" + ev.squadScore.toFixed(1) + "点（ランク " + ev.squadRank + "／差分 " + (ev.squadDelta >= 0 ? "+" : "−") + Math.abs(ev.squadDelta).toFixed(1) + "pt）</strong></p>" +
+          "<p>" + escapeHtml(squadComment.replace("【戦力所見】", "")) + "</p>" +
+          "<ul>" +
+          "<li>戦術適合度（湘南スタイル）：" + s.outFit + " → " + s.inFit + "</li>" +
+          "<li>即戦力・試合貢献値：" + s.outImpact + " → " + s.inImpact + "</li>" +
+          "<li>年齢変化：" + s.outAge + "歳 → " + s.inAge + "歳（補強緊急度 " + s.inNeed + "/100）</li>" +
+          "</ul>";
+
+        document.getElementById("reportFinanceBody").innerHTML =
+          "<p><strong>評価スコア：" + ev.financeScore.toFixed(1) + "点（ランク " + ev.financeRank + "／初年度CF " + formatYen(ev.year1CashImpact) + "）</strong></p>" +
+          "<p>" + escapeHtml(finComment.replace("【経営所見】", "")) + "</p>" +
+          "<ul>" +
+          "<li>年間人件費差額：" + formatYen(ev.wageSaving) + "（条項抑制 " + formatYen(ev.incentiveShield) + "）</li>" +
+          "<li>集客・グッズ年間増収見込：" + formatYen(ev.commercialUplift) + "</li>" +
+          "<li>選手資産価値純増減：" + formatYen(ev.assetValueDelta) + "（3年累積効果 " + formatYen(ev.threeYearImpact) + "）</li>" +
+          "</ul>";
+
+        document.getElementById("reportMemoBody").textContent = s.meetingMemo || "（編制部長メモ未入力）";
+      }
+
+      function renderComparisonTable() {
+        document.getElementById("savedCountText").textContent = "比較候補：" + savedProposals.length + "件保存";
+        var tbody = document.getElementById("compareTableBody");
+        if (savedProposals.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" style="color: var(--text-muted); text-align: center; padding: 18px;">「比較リストに追加」を押すと、複数案をここで横並び比較できます。</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = savedProposals.map(function (item, index) {
+          var ev = evaluateTrade(item);
+          var cfClass = ev.year1CashImpact >= 0 ? "tone-pos" : "tone-neg";
+          return (
+            "<tr>" +
+            "<td><strong>" + escapeHtml(item.proposalTitle) + "</strong><br><span style='font-size:12px;color:var(--text-muted);'>" + escapeHtml(item.partnerClub) + "</span></td>" +
+            "<td>" + escapeHtml(item.outPos) + " " + escapeHtml(item.outName) + " → " + escapeHtml(item.inPos) + " " + escapeHtml(item.inName) + "</td>" +
+            '<td class="num">' + ev.squadScore.toFixed(1) + " (" + ev.squadRank + ")</td>" +
+            '<td class="num">' + ev.financeScore.toFixed(1) + " (" + ev.financeRank + ")</td>" +
+            '<td class="num ' + cfClass + '">' + formatYen(ev.year1CashImpact) + "</td>" +
+            "<td>" + escapeHtml(ev.verdict.label) + "</td>" +
+            '<td class="no-print"><button type="button" class="seg-btn" data-load-idx="' + index + '">読込</button> <button type="button" class="seg-btn" data-del-idx="' + index + '">削除</button></td>' +
+            "</tr>"
+          );
+        }).join("");
+      }
+
+      function buildPlainTextReport() {
+        var s = state;
+        var ev = evaluateTrade(s);
+        return [
+          "==================================================",
+          "湘南ベルマーレ 来シーズン選手編制会議 提出資料",
+          "==================================================",
+          "案件名：" + s.proposalTitle,
+          "相手クラブ：" + s.partnerClub + "（" + s.transferWindow + "）",
+          "方針ウェイト：戦力強化 " + s.weightBalance + "% / 経営指標 " + (100 - s.weightBalance) + "%",
+          "",
+          "■ トレード条件概要",
+          "・放出（OUT）：" + s.outName + "（" + s.outPos + " / " + s.outAge + "歳 / 年俸" + formatYenPlain(s.outSalary) + " / 市場価値" + formatYenPlain(s.outMarketValue) + "）",
+          "・獲得（IN） ：" + s.inName + "（" + s.inPos + " / " + s.inAge + "歳 / 年俸" + formatYenPlain(s.inSalary) + " / 市場価値" + formatYenPlain(s.inMarketValue) + " / " + s.contractYears + "年契約）",
+          "・付帯金銭収支：" + formatYen(s.cashDelta) + "（インセンティブ条項：" + s.incentiveClause + "）",
+          "",
+          "■ 総合判定：" + ev.verdict.label + "（総合 " + ev.totalScore.toFixed(1) + "点）",
+          "",
+          "■ ① 戦力強化評価：" + ev.squadScore.toFixed(1) + "点（ランク" + ev.squadRank + " / 差分 " + (ev.squadDelta >= 0 ? "+" : "−") + Math.abs(ev.squadDelta).toFixed(1) + "pt）",
+          "・スタイル適合度：" + s.outFit + " → " + s.inFit,
+          "・即戦力貢献値：" + s.outImpact + " → " + s.inImpact,
+          "・年齢構成変化：" + s.outAge + "歳 → " + s.inAge + "歳（補強緊急度 " + s.inNeed + "/100）",
+          "",
+          "■ ② 経営指標改善評価：" + ev.financeScore.toFixed(1) + "点（ランク" + ev.financeRank + "）",
+          "・年間人件費差額：" + formatYen(ev.wageSaving) + "（条項抑制 " + formatYen(ev.incentiveShield) + "）",
+          "・集客／グッズ増収見込：" + formatYen(ev.commercialUplift),
+          "・初年度純キャッシュフロー影響：" + formatYen(ev.year1CashImpact),
+          "・保有選手資産価値増減：" + formatYen(ev.assetValueDelta),
+          "・3年累積財務インパクト：" + formatYen(ev.threeYearImpact),
+          "",
+          "■ 編制部長 補足メモ・決裁論点",
+          s.meetingMemo || "（記載なし）"
+        ].join("\n");
+      }
+
+      function showFeedback(msg) {
+        var el = document.getElementById("feedbackMsg");
+        el.textContent = msg;
+        clearTimeout(showFeedback._t);
+        showFeedback._t = setTimeout(function () {
+          el.textContent = "";
+        }, 3500);
+      }
+
+      function persistCurrentState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function persistSavedProposals() {
+        try {
+          localStorage.setItem(COMPARE_KEY, JSON.stringify(savedProposals));
+        } catch (e) {}
+      }
+
+      function restoreStorage() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              Object.assign(state, parsed);
+            }
+          }
+          var comp = localStorage.getItem(COMPARE_KEY);
+          if (comp) {
+            var arr = JSON.parse(comp);
+            if (Array.isArray(arr)) savedProposals = arr;
+          }
+        } catch (e) {}
+      }
+
+      // Bind inputs & sliders
+      var numericFields = [
+        "weightBalance", "outAge", "outSalary", "outFit", "outImpact", "outAvailability", "outMarketValue",
+        "inAge", "inSalary", "inFit", "inImpact", "inNeed", "inAvailability", "inMarketValue", "inCommercial", "cashDelta"
+      ];
+
+      numericFields.forEach(function (id) {
+        var el = document.getElementById(id);
+        el.addEventListener("input", function () {
+          state[id] = Number(el.value);
+          updateUI();
+        });
+      });
+
+      ["proposalTitle", "partnerClub", "transferWindow", "outName", "inName", "contractYears", "meetingMemo"].forEach(function (id) {
+        var el = document.getElementById(id);
+        var evt = el.tagName === "SELECT" ? "change" : "input";
+        el.addEventListener(evt, function () {
+          state[id] = el.value;
+          updateUI();
+        });
+      });
+
+      // Position & clause button groups
+      document.querySelectorAll(".pos-group").forEach(function (grp) {
+        var target = grp.getAttribute("data-target");
+        grp.addEventListener("click", function (e) {
+          var btn = e.target.closest(".pos-btn");
+          if (!btn) return;
+          state[target] = btn.getAttribute("data-val");
+          updateUI();
+        });
+      });
+
+      // Preset buttons
+      document.querySelectorAll("[data-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-preset");
+          if (!PRESETS[key]) return;
+          activePreset = key;
+          state = cloneObj(PRESETS[key]);
+          document.querySelectorAll("[data-preset]").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          updateUI();
+          showFeedback("モデル案「" + btn.textContent + "」を読み込みました。");
+        });
+      });
+
+      // Reset button
+      document.getElementById("resetBtn").addEventListener("click", function () {
+        state = cloneObj(PRESETS[activePreset] || PRESETS.attack);
+        updateUI();
+        showFeedback("現在のテンプレートの初期値にリセットしました。");
+      });
+
+      // Save to comparison list
+      document.getElementById("saveCompareBtn").addEventListener("click", function () {
+        savedProposals.push(cloneObj(state));
+        persistSavedProposals();
+        renderComparisonTable();
+        showFeedback("比較リストに追加しました（全" + savedProposals.length + "件）。下部の比較表で確認できます。");
+      });
+
+      // Comparison table load / delete
+      document.getElementById("compareTableBody").addEventListener("click", function (e) {
+        var loadBtn = e.target.closest("[data-load-idx]");
+        if (loadBtn) {
+          var idx = Number(loadBtn.getAttribute("data-load-idx"));
+          if (savedProposals[idx]) {
+            state = cloneObj(savedProposals[idx]);
+            updateUI();
+            showFeedback("保存案を読み込みました。");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+          return;
+        }
+        var delBtn = e.target.closest("[data-del-idx]");
+        if (delBtn) {
+          var dIdx = Number(delBtn.getAttribute("data-del-idx"));
+          savedProposals.splice(dIdx, 1);
+          persistSavedProposals();
+          renderComparisonTable();
+          showFeedback("比較リストから1件削除しました。");
+        }
+      });
+
+      document.getElementById("clearCompareBtn").addEventListener("click", function () {
+        savedProposals = [];
+        persistSavedProposals();
+        renderComparisonTable();
+        showFeedback("比較リストをすべてクリアしました。");
+      });
+
+      // Print buttons
+      function triggerPrint() {
+        window.print();
+      }
+      document.getElementById("headerPrintBtn").addEventListener("click", triggerPrint);
+      document.getElementById("printReportBtn").addEventListener("click", triggerPrint);
+
+      // Copy summary text
+      document.getElementById("copyReportBtn").addEventListener("click", function () {
+        var txt = buildPlainTextReport();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            showFeedback("会議資料のテキスト要約をクリップボードにコピーしました。");
+          }, function () {
+            fallbackCopy(txt);
+          });
+        } else {
+          fallbackCopy(txt);
+        }
+      });
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showFeedback("会議資料のテキスト要約をコピーしました。");
+        } catch (err) {
+          showFeedback("コピーに失敗しました。印刷またはHTMLダウンロードをご利用ください。");
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Download standalone HTML brief
+      document.getElementById("downloadReportBtn").addEventListener("click", function () {
+        var s = state;
+        var ev = evaluateTrade(s);
+        var title = document.getElementById("reportTitle").textContent;
+        var subtitle = document.getElementById("reportSubtitle").textContent;
+        var overviewHtml = document.getElementById("reportOverviewBody").innerHTML;
+        var squadHtml = document.getElementById("reportSquadBody").innerHTML;
+        var financeHtml = document.getElementById("reportFinanceBody").innerHTML;
+        var memoText = escapeHtml(s.meetingMemo || "（記載なし）");
+
+        var docHtml = [
+          '<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
+          '<title>' + escapeHtml(title) + '</title>',
+          '<style>body{font-family:"Hiragino Kaku Gothic ProN","BIZ UDPGothic","Yu Gothic",sans-serif;max-width:860px;margin:32px auto;padding:0 20px;color:#111c17;line-height:1.65;}',
+          'h1{font-size:22px;border-bottom:3px solid #007a33;padding-bottom:8px;margin-bottom:6px;}',
+          '.meta{font-size:13px;color:#66786f;margin-bottom:20px;}',
+          'table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;}',
+          'th,td{border:1px solid #dce3df;padding:10px 12px;text-align:left;}',
+          'th{background:#f1f5f3;width:32%;}',
+          '.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px;}',
+          'h2{font-size:16px;color:#003b73;border-bottom:1px solid #dce3df;padding-bottom:6px;}',
+          '@media(max-width:680px){.grid{grid-template-columns:1fr;}}</style></head><body>',
+          '<h1>' + escapeHtml(title) + '</h1>',
+          '<div class="meta">' + escapeHtml(subtitle) + ' · 総合判定：' + escapeHtml(ev.verdict.label) + '（' + ev.totalScore.toFixed(1) + '点）</div>',
+          '<table><tbody>' + overviewHtml + '</tbody></table>',
+          '<div class="grid"><div><h2>① 戦力強化評価サマリー</h2>' + squadHtml + '</div><div><h2>② 経営指標改善サマリー</h2>' + financeHtml + '</div></div>',
+          '<div style="margin-top:20px;"><h2>編制部長 決裁提案・会議確認事項</h2><p>' + memoText + '</p></div>',
+          '</body></html>'
+        ].join("");
+
+        var blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "bellmare_trade_brief.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showFeedback("会議資料（HTMLファイル）をダウンロードしました。");
+      });
+
+      // Init
+      restoreStorage();
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
