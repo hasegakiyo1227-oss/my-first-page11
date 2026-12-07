@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>湘南ベルマーレ 統合戦略OS｜オーナー・編制・営業・監督・サポーター連携ダッシュボード</title>
+  <style>
+    :root {
+      --bg: #f5f7f6;
+      --surface: #ffffff;
+      --surface-subtle: #eff3f1;
+      --border: #d9e1dd;
+      --border-strong: #bcc9c2;
+      --text: #101b16;
+      --text-secondary: #43554c;
+      --text-muted: #64776d;
+      --bellmare-green: #007a33;
+      --bellmare-green-hover: #006128;
+      --bellmare-blue: #003b73;
+      --pos: #157347;
+      --pos-bg: #eaf5ef;
+      --warn: #a15c07;
+      --warn-bg: #fdf4e7;
+      --neg: #b42318;
+      --neg-bg: #fdedec;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 1px 2px rgba(16, 27, 22, 0.05);
+      --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--bellmare-blue);
+      outline-offset: 2px;
+    }
+
+    /* Header (3-zone contract, <=56px) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-wordmark {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--bellmare-green);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .top-nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .top-nav a:hover {
+      color: var(--bellmare-green);
+      border-bottom-color: var(--bellmare-green);
+    }
+
+    .header-cta {
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary { background: var(--bellmare-green); color: #ffffff; }
+    .btn-primary:hover { background: var(--bellmare-green-hover); }
+    .btn-blue { background: var(--bellmare-blue); color: #ffffff; }
+    .btn-blue:hover { background: #002a52; }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--surface-subtle); }
+    .btn-ghost { background: transparent; color: var(--text-secondary); border-color: var(--border); }
+    .btn-ghost:hover { background: var(--surface-subtle); color: var(--text); }
+
+    /* Container */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 20px 64px;
+    }
+
+    /* Context Header */
+    .context-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .context-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .context-kicker {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 6px;
+    }
+
+    .context-title {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.3;
+      text-wrap: balance;
+      color: var(--text);
+    }
+
+    .context-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toolbar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 14px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .preset-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-right: 4px;
+    }
+
+    .seg-btn {
+      min-height: 38px;
+      padding: 6px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .seg-btn:hover {
+      border-color: var(--bellmare-green);
+      color: var(--text);
+    }
+
+    .seg-btn.active {
+      background: var(--bellmare-green);
+      border-color: var(--bellmare-green);
+      color: #ffffff;
+    }
+
+    .role-btn {
+      min-height: 38px;
+      padding: 6px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .role-btn.active {
+      background: var(--bellmare-blue);
+      border-color: var(--bellmare-blue);
+      color: #ffffff;
+    }
+
+    /* Main Split */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .panel + .panel {
+      margin-top: 18px;
+    }
+
+    .panel.focused-role {
+      border-color: var(--bellmare-green);
+      box-shadow: 0 0 0 1px var(--bellmare-green);
+    }
+
+    .panel.dimmed-role {
+      opacity: 0.72;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .panel-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-value {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--bellmare-blue);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .text-input,
+    .select-input,
+    .textarea-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .textarea-input {
+      min-height: 80px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .text-input:focus,
+    .select-input:focus,
+    .textarea-input:focus {
+      outline: none;
+      border-color: var(--bellmare-green);
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .choice-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .choice-btn {
+      min-height: 40px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .choice-btn.active {
+      background: var(--bellmare-blue);
+      border-color: var(--bellmare-blue);
+      color: #ffffff;
+    }
+
+    .check-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-btn {
+      min-height: 38px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tag-btn.active {
+      background: var(--bellmare-green);
+      border-color: var(--bellmare-green);
+      color: #ffffff;
+    }
+
+    /* Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bellmare-green);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bellmare-green);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* KPI Strip (2x2 on right column) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-box {
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .kpi-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-number {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-delta {
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-note {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .tone-pos { color: var(--pos); }
+    .tone-warn { color: var(--warn); }
+    .tone-neg { color: var(--neg); }
+
+    /* Verdict Box */
+    .verdict-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      background: var(--surface);
+    }
+
+    .verdict-box.verdict-pos { background: var(--pos-bg); border-color: #b7dfc7; }
+    .verdict-box.verdict-warn { background: var(--warn-bg); border-color: #ecd0a4; }
+    .verdict-box.verdict-neg { background: var(--neg-bg); border-color: #efc1bd; }
+
+    .verdict-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .verdict-title { font-size: 15px; font-weight: 700; }
+    .verdict-meta { font-size: 13px; font-weight: 600; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+    .verdict-desc { margin: 0; font-size: 13.5px; color: var(--text); }
+
+    /* Charts & Tables */
+    .chart-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 0 8px;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 4px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .metric-list {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13.5px;
+    }
+
+    .metric-list th,
+    .metric-list td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .metric-list th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .metric-list td.num,
+    .metric-list th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Integrated Brief */
+    .brief-section {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brief-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--bellmare-green);
+    }
+
+    .brief-doc-title { margin: 0; font-size: 20px; font-weight: 700; color: var(--text); }
+    .brief-doc-meta { margin: 4px 0 0; font-size: 13px; color: var(--text-muted); }
+
+    .brief-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .brief-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .brief-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .brief-block h4 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--bellmare-blue);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brief-block p,
+    .brief-block li {
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .brief-block ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .brief-summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13.5px;
+    }
+
+    .brief-summary-table th,
+    .brief-summary-table td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+
+    .brief-summary-table th {
+      background: var(--surface-subtle);
+      font-weight: 600;
+      color: var(--text-secondary);
+      width: 32%;
+    }
+
+    .comparison-wrap {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .comp-table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .comp-table th,
+    .comp-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .comp-table th {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      background: var(--surface-subtle);
+    }
+
+    .comp-table td.num,
+    .comp-table th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .inline-feedback {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--bellmare-green);
+      min-height: 20px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 1020px) {
+      .workspace-grid,
+      .brief-grid-3,
+      .brief-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .top-nav { display: none; }
+      .header-inner { padding: 10px 14px; gap: 10px; }
+      .brand-wordmark { font-size: 15px; }
+      .container { padding: 14px 12px 48px; }
+      .context-section, .panel, .brief-section { padding: 16px; }
+      .form-grid, .kpi-grid, .choice-row, .choice-row-2 { grid-template-columns: 1fr; }
+      .btn { min-height: 44px; padding: 8px 14px; }
+      .seg-btn, .role-btn, .choice-btn, .tag-btn { min-height: 42px; }
+      .brief-actions { width: 100%; }
+      .brief-actions .btn { flex: 1 1 auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+
+    @media print {
+      body { background: #ffffff; color: #000000; font-size: 11pt; }
+      .site-header, .context-section, .workspace-grid, .brief-actions, .no-print { display: none !important; }
+      .container { max-width: 100%; padding: 0; margin: 0; }
+      .brief-section { border: none; box-shadow: none; padding: 0; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-wordmark">湘南ベルマーレ 統合戦略OS</a>
+      <nav class="top-nav" aria-label="画面内移動">
+        <a href="#overview">全体サマリー</a>
+        <a href="#levers">5者連動パラメータ</a>
+        <a href="#horizon">10年成長曲線</a>
+        <a href="#report">統合会議資料</a>
+      </nav>
+      <div class="header-cta">
+        <button type="button" class="btn btn-primary" id="headerPrintBtn">統合資料を印刷</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="context-section" aria-label="統合戦略OSの概要と役割切替">
+      <div class="context-top">
+        <div>
+          <p class="context-kicker">オーナー・編制・営業・監督・サポーター連携 · 1年〜10年統合モデル · ブラウザ完結型</p>
+          <h1 class="context-title">湘南ベルマーレ 統合クラブ戦略ダッシュボード</h1>
+        </div>
+        <div class="context-actions">
+          <button type="button" class="btn btn-secondary" id="saveCompareBtn">比較リストに追加</button>
+          <button type="button" class="btn btn-ghost" id="resetBtn">初期値に戻す</button>
+        </div>
+      </div>
+
+      <div class="toolbar-stack">
+        <div class="toolbar-row">
+          <div class="preset-group" role="group" aria-label="戦略シナリオ切替">
+            <span class="preset-label">統合シナリオ:</span>
+            <button type="button" class="seg-btn active" data-preset="decadeLoop">10年循環モデル（育成×夏対策×サポ共創）</button>
+            <button type="button" class="seg-btn" data-preset="finalPush">最終戦・短期残留集中モード</button>
+            <button type="button" class="seg-btn" data-preset="regionalCo">地域パートナー＆サポーター拡大シフト</button>
+          </div>
+          <div class="preset-label tabular" id="savedCountText">比較候補：0件保存</div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="preset-group" role="group" aria-label="役割別ハイライト">
+            <span class="preset-label">視点フォーカス:</span>
+            <button type="button" class="role-btn active" data-focus="all">全体統合ビュー</button>
+            <button type="button" class="role-btn" data-focus="owner">オーナー</button>
+            <button type="button" class="role-btn" data-focus="gm">編制部長</button>
+            <button type="button" class="role-btn" data-focus="sales">営業部長</button>
+            <button type="button" class="role-btn" data-focus="manager">監督</button>
+            <button type="button" class="role-btn" data-focus="supporter">サポーター連携</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <!-- LEFT COLUMN: 5-Stakeholder Levers -->
+      <div id="levers">
+        <!-- 1. Owner -->
+        <section class="panel" data-role-panel="owner" aria-labelledby="h-owner">
+          <div class="panel-header">
+            <h2 class="panel-title" id="h-owner">1. オーナー：長期方針 ＆ 予算配分</h2>
+            <span class="panel-sub">クラブ全体の時間軸と投資バランス</span>
+          </div>
+          <div class="form-grid">
+            <div class="field field-full">
+              <label class="field-label" for="planTitle">統合戦略プラン名称</label>
+              <input type="text" id="planTitle" class="text-input" />
+            </div>
+            <div class="field field-full">
+              <div class="field-label">
+                <label for="horizonAllocation">投資配分（10年育成・科学基盤 ↔ 短期即戦力）</label>
+                <span class="field-value" id="horizonAllocationVal">長期育成 65% / 即戦力 35%</span>
+              </div>
+              <input type="range" id="horizonAllocation" min="20" max="85" step="5" />
+              <div class="slider-scale">
+                <span>短期残留・即戦力偏重</span>
+                <span>均衡（50/50）</span>
+                <span>10年循環OS偏重</span>
+              </div>
+            </div>
+            <div class="field field-full">
+              <span class="field-label">評価タイムホライズン</span>
+              <div class="choice-row" data-group="evalHorizon">
+                <button type="button" class="choice-btn" data-val="1">来季（1年）</button>
+                <button type="button" class="choice-btn" data-val="3">中期（3年）</button>
+                <button type="button" class="choice-btn active" data-val="10">長期（10年）</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Sporting Director (GM) -->
+        <section class="panel" data-role-panel="gm" aria-labelledby="h-gm">
+          <div class="panel-header">
+            <h2 class="panel-title" id="h-gm">2. 編制部長：タレント循環 ＆ 戦力資産</h2>
+            <span class="panel-sub">トレード・若手育成・スタイル基準</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <div class="field-label">
+                <label for="youthRatio">23歳以下・リセール育成枠比率</label>
+                <span class="field-value" id="youthRatioVal">55%</span>
+              </div>
+              <input type="range" id="youthRatio" min="20" max="80" step="5" />
+            </div>
+            <div class="field">
+              <div class="field-label">
+                <label for="styleThreshold">湘南スタイル適合基準ライン</label>
+                <span class="field-value" id="styleThresholdVal">82</span>
+              </div>
+              <input type="range" id="styleThreshold" min="55" max="95" step="1" />
+            </div>
+            <div class="field field-full">
+              <div class="field-label">
+                <label for="netTransferBudget">年間トレード・移籍ネット投資（＋受取 / −支払）</label>
+                <span class="field-value" id="netTransferBudgetVal">+1,500万円</span>
+              </div>
+              <input type="range" id="netTransferBudget" min="-6000" max="8000" step="500" />
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Sales Director -->
+        <section class="panel" data-role-panel="sales" aria-labelledby="h-sales">
+          <div class="panel-header">
+            <h2 class="panel-title" id="h-sales">3. 営業部長：BtoC興行 ＆ 共創パートナー</h2>
+            <span class="panel-sub">収益回収力と地域法人ネットワーク</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <div class="field-label">
+                <label for="commercialPush">興行・MD・ライト層開拓強度</label>
+                <span class="field-value" id="commercialPushVal">78</span>
+              </div>
+              <input type="range" id="commercialPush" min="25" max="100" step="1" />
+            </div>
+            <div class="field">
+              <div class="field-label">
+                <label for="coSponsors">強化テーマ共創パートナー社数</label>
+                <span class="field-value" id="coSponsorsVal">6社</span>
+              </div>
+              <input type="range" id="coSponsors" min="0" max="15" step="1" />
+            </div>
+            <div class="field field-full">
+              <span class="field-label">情報解禁・グッズ初動（編制×営業同期）</span>
+              <div class="choice-row-2" data-group="releaseSync">
+                <button type="button" class="choice-btn active" data-val="synced">年内発表＋48時間以内予約</button>
+                <button type="button" class="choice-btn" data-val="standard">通常スケジュール</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Manager -->
+        <section class="panel" data-role-panel="manager" aria-labelledby="h-manager">
+          <div class="panel-header">
+            <h2 class="panel-title" id="h-manager">4. 監督：戦術強度 ＆ 夏場失速対策</h2>
+            <span class="panel-sub">90分間の強度維持と交代ベンチワーク</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <div class="field-label">
+                <label for="pressIntensity">基本ハイプレス強度</label>
+                <span class="field-value" id="pressIntensityVal">78</span>
+              </div>
+              <input type="range" id="pressIntensity" min="35" max="95" step="1" />
+            </div>
+            <div class="field">
+              <div class="field-label">
+                <label for="subTiming">積極交代タイミング（ガス欠防止）</label>
+                <span class="field-value" id="subTimingVal">58分</span>
+              </div>
+              <input type="range" id="subTiming" min="45" max="76" step="1" />
+            </div>
+            <div class="field field-full">
+              <span class="field-label">夏場以降の失速防止・スポーツ科学投資</span>
+              <div class="choice-row-2" data-group="scienceOps">
+                <button type="button" class="choice-btn active" data-val="full">GPS疲労可視化＋夏季ローテ基準</button>
+                <button type="button" class="choice-btn" data-val="basic">通常コンディショニング</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Supporters -->
+        <section class="panel" data-role-panel="supporter" aria-labelledby="h-supporter">
+          <div class="panel-header">
+            <h2 class="panel-title" id="h-supporter">5. サポーター連携：信頼・熱量・育成参画</h2>
+            <span class="panel-sub">第12の戦力化と長期LTV向上</span>
+          </div>
+          <div class="form-grid">
+            <div class="field field-full">
+              <span class="field-label">編制・移籍方針の透明性対話（説明会・発信）</span>
+              <div class="choice-row" data-group="transparencyLevel">
+                <button type="button" class="choice-btn active" data-val="high">毎ウィンドウ対話</button>
+                <button type="button" class="choice-btn" data-val="mid">年1回報告会</button>
+                <button type="button" class="choice-btn" data-val="low">通常リリースのみ</button>
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-label">
+                <label for="lateStadiumEnergy">後半75分〜 スタジアム熱量連動</label>
+                <span class="field-value" id="lateStadiumEnergyVal">82</span>
+              </div>
+              <input type="range" id="lateStadiumEnergy" min="25" max="100" step="1" />
+            </div>
+            <div class="field">
+              <div class="field-label">
+                <label for="academyFundUnits">育成参画パスポート支援口数</label>
+                <span class="field-value" id="academyFundUnitsVal">2,400口</span>
+              </div>
+              <input type="range" id="academyFundUnits" min="0" max="5000" step="200" />
+            </div>
+            <div class="field field-full">
+              <span class="field-label">サポーター共創プログラム（複数選択可）</span>
+              <div class="check-tags" id="supporterPrograms">
+                <button type="button" class="tag-btn" data-sp="初観戦アンバサダー案内">初観戦アンバサダー案内</button>
+                <button type="button" class="tag-btn" data-sp="街ぐるみ移籍選手歓迎">街ぐるみ移籍選手歓迎</button>
+                <button type="button" class="tag-btn" data-sp="アカデミー成果限定レポート">アカデミー成果限定レポート</button>
+                <button type="button" class="tag-btn" data-sp="終盤15分一斉応援演出">終盤15分一斉応援演出</button>
+              </div>
+            </div>
+            <div class="field field-full">
+              <label class="field-label" for="executiveNote">5者合意メモ・10年戦略アクション</label>
+              <textarea id="executiveNote" class="textarea-input" placeholder="次回のオーナー・編制・営業・監督・サポーター代表の合意論点を記録..."></textarea>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: Integrated Outputs & Visualizations -->
+      <div id="overview">
+        <section class="panel" aria-labelledby="h-kpi">
+          <div class="panel-header">
+            <h2 class="panel-title" id="h-kpi">統合パフォーマンス指標</h2>
+            <span class="panel-sub" id="horizonBadge">評価時間軸：10年長期</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">クラブ総合競争力スコア</div>
+              <div class="kpi-main">
+                <span class="kpi-number" id="kpiClubScore">82.6</span>
+                <span class="kpi-delta tone-pos" id="kpiClubRank">ランク S</span>
+              </div>
+              <div class="kpi-note" id="kpiClubNote">5領域平均 · 従来比 +24.8pt</div>
+            </div>
+
+            <div class="kpi-box">
+              <div class="kpi-label">来季予測勝点 ／ J1定着度</div>
+              <div class="kpi-main">
+                <span class="kpi-number" id="kpiPoints">54 pt</span>
+                <span class="kpi-delta" id="kpiLateGoal">終盤走力 84%</span>
+              </div>
+              <div class="kpi-note" id="kpiRankBand">想定順位帯：6〜9位（自動降格リスク極小）</div>
+            </div>
+
+            <div class="kpi-box">
+              <div class="kpi-label">年間事業・循環キャッシュ余剰</div>
+              <div class="kpi-main">
+                <span class="kpi-number" id="kpiAnnualCash">+8,400万円</span>
+                <span class="kpi-delta" id="kpiTenYearAsset">10年資産 +9.2億円</span>
+              </div>
+              <div class="kpi-note" id="kpiCashNote">共創協賛＋育成パス＋興行増収合算</div>
+            </div>
+
+            <div class="kpi-box">
+              <div class="kpi-label">サポーター信頼 ＆ 継続LTV指数</div>
+              <div class="kpi-main">
+                <span class="kpi-number" id="kpiSupporterTrust">85.0</span>
+                <span class="kpi-delta" id="kpiFcRetention">FC継続率 +4.2%</span>
+              </div>
+              <div class="kpi-note" id="kpiSupporterNote">透明性対話＋終盤一体感で定着向上</div>
+            </div>
+          </div>
+
+          <div class="verdict-box verdict-pos" id="verdictBox">
+            <div class="verdict-head">
+              <span class="verdict-title" id="verdictTitle">統合診断：5者連携シナジー最大化（持続的上位定着型）</span>
+              <span class="verdict-meta" id="verdictMeta">差別化優位度：高</span>
+            </div>
+            <p class="verdict-desc" id="verdictDesc"></p>
+          </div>
+        </section>
+
+        <!-- 5-Axis Radar Chart -->
+        <section class="panel" aria-labelledby="h-radar">
+          <div class="panel-header">
+            <h2 class="panel-title" id="h-radar">5者統合バランス（従来型単独運営 vs 本統合モデル）</h2>
+            <span class="panel-sub">戦力・財務・営業・終盤強度・サポ信頼</span>
+          </div>
+          <div class="chart-box">
+            <svg id="radarSvg" width="330" height="270" viewBox="0 0 330 270" role="img" aria-label="5軸統合レーダーチャート"></svg>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background: #007a33;"></span>統合モデル（現在設定）</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: #64748b;"></span>従来型（夏失速・単独運営）</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10-Year Curve -->
+        <section class="panel" id="horizon" aria-labelledby="h-decade">
+          <div class="panel-header">
+            <h2 class="panel-title" id="h-decade">10年間 クラブ競争力・累積純資産成長シミュレーション</h2>
+            <span class="panel-sub">1年目〜10年目の複利効果比較</span>
+          </div>
+          <div class="chart-box">
+            <svg id="decadeSvg" width="460" height="200" viewBox="0 0 460 200" style="max-width: 100%; height: auto;" role="img" aria-label="10年間クラブ成長シミュレーション"></svg>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background: #007a33;"></span>10年循環OS＋サポ共創（累積純価値）</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: #94a3b8;"></span>単発補強モデル（従来）</span>
+            </div>
+          </div>
+
+          <table class="metric-list">
+            <thead>
+              <tr>
+                <th>部門間シナジー連動項目</th>
+                <th class="num">効果指標</th>
+                <th class="num">寄与先</th>
+              </tr>
+            </thead>
+            <tbody id="synergyTableBody"></tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+
+    <!-- INTEGRATED EXECUTIVE REPORT -->
+    <section class="brief-section" id="report" aria-labelledby="h-report">
+      <div class="brief-toolbar">
+        <div>
+          <h2 class="brief-doc-title" id="reportTitle">湘南ベルマーレ 統合クラブ戦略・決裁資料</h2>
+          <p class="brief-doc-meta" id="reportSubtitle"></p>
+        </div>
+        <div class="brief-actions">
+          <button type="button" class="btn btn-primary" id="printReportBtn">印刷 / PDF保存</button>
+          <button type="button" class="btn btn-blue" id="copyReportBtn">統合サマリーをコピー</button>
+          <button type="button" class="btn btn-secondary" id="downloadReportBtn">HTML資料をダウンロード</button>
+        </div>
+      </div>
+
+      <div id="feedbackMsg" class="inline-feedback no-print" aria-live="polite"></div>
+
+      <table class="brief-summary-table">
+        <tbody id="reportOverviewBody"></tbody>
+      </table>
+
+      <div class="brief-grid-3">
+        <div class="brief-block">
+          <h4>オーナー・編制（10年循環OS）</h4>
+          <div id="reportGmBody"></div>
+        </div>
+        <div class="brief-block">
+          <h4>営業・現場（夏失速対策×回収）</h4>
+          <div id="reportOpsBody"></div>
+        </div>
+        <div class="brief-block">
+          <h4>サポーター連携（共創・定着）</h4>
+          <div id="reportSupBody"></div>
+        </div>
+      </div>
+
+      <div class="brief-block" style="margin-top: 18px;">
+        <h4>5者合意メモ・実行ロードマップ</h4>
+        <p id="reportMemoBody"></p>
+      </div>
+
+      <div class="comparison-wrap no-print">
+        <div class="panel-header" style="margin-bottom: 12px;">
+          <h3 class="panel-title">保存済み統合プラン 比較一覧</h3>
+          <button type="button" class="btn btn-ghost" id="clearCompareBtn" style="min-height: 34px; padding: 4px 10px; font-size: 12.5px;">一覧をクリア</button>
+        </div>
+        <div class="table-scroll">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th>プラン名 / 時間軸</th>
+                <th class="num">総合スコア</th>
+                <th class="num">予測勝点</th>
+                <th class="num">年間キャッシュ</th>
+                <th class="num">10年累積価値</th>
+                <th class="num">サポ信頼</th>
+                <th class="no-print">操作</th>
+              </tr>
+            </thead>
+            <tbody id="compareTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "bellmare_integrated_os_v1";
+      var COMPARE_KEY = "bellmare_integrated_saved_v1";
+
+      var PRESETS = {
+        decadeLoop: {
+          planTitle: "湘南ベルマーレ 10年循環OS＋サポーター共創 統合戦略",
+          horizonAllocation: 65,
+          evalHorizon: "10",
+          youthRatio: 55,
+          styleThreshold: 82,
+          netTransferBudget: 1500,
+          commercialPush: 78,
+          coSponsors: 6,
+          releaseSync: "synced",
+          pressIntensity: 78,
+          subTiming: 58,
+          scienceOps: "full",
+          transparencyLevel: "high",
+          lateStadiumEnergy: 82,
+          academyFundUnits: 2400,
+          supporterPrograms: [
+            "初観戦アンバサダー案内",
+            "街ぐるみ移籍選手歓迎",
+            "アカデミー成果限定レポート",
+            "終盤15分一斉応援演出"
+          ],
+          executiveNote: "短期の残留・上位確保（58分交代＋科学ローテによる夏場失速防止）と、10年後の差別化（23歳以下育成循環＋年間共創パートナー＋サポーター透明性対話）を同時に回す統合方針。"
+        },
+        finalPush: {
+          planTitle: "最終戦・短期J1残留集中 緊急統合プラン",
+          horizonAllocation: 30,
+          evalHorizon: "1",
+          youthRatio: 35,
+          styleThreshold: 76,
+          netTransferBudget: -2500,
+          commercialPush: 72,
+          coSponsors: 3,
+          releaseSync: "synced",
+          pressIntensity: 84,
+          subTiming: 55,
+          scienceOps: "full",
+          transparencyLevel: "high",
+          lateStadiumEnergy: 92,
+          academyFundUnits: 1200,
+          supporterPrograms: [
+            "終盤15分一斉応援演出",
+            "街ぐるみ移籍選手歓迎"
+          ],
+          executiveNote: "まずは今季の残留と来季の即戦力確保を最優先。サポーターの終盤15分応援集中と55分早期交代で勝ち切り、残留確定後に10年育成フェーズへ段階移行する。"
+        },
+        regionalCo: {
+          planTitle: "湘南地域共創＆サポーターエンパワーメント重視モデル",
+          horizonAllocation: 75,
+          evalHorizon: "10",
+          youthRatio: 65,
+          styleThreshold: 80,
+          netTransferBudget: 2500,
+          commercialPush: 86,
+          coSponsors: 11,
+          releaseSync: "synced",
+          pressIntensity: 70,
+          subTiming: 60,
+          scienceOps: "full",
+          transparencyLevel: "high",
+          lateStadiumEnergy: 88,
+          academyFundUnits: 4000,
+          supporterPrograms: [
+            "初観戦アンバサダー案内",
+            "街ぐるみ移籍選手歓迎",
+            "アカデミー成果限定レポート",
+            "終盤15分一斉応援演出"
+          ],
+          executiveNote: "親会社単一資本に頼らず、地域企業の強化共創パートナー11社とサポーター育成パス4,000口をクラブの成長エンジンにする10年型モデル。"
+        }
+      };
+
+      var state = cloneObj(PRESETS.decadeLoop);
+      var focusRole = "all";
+      var savedPlans = [];
+
+      function cloneObj(o) { return JSON.parse(JSON.stringify(o)); }
+      function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+      function formatYen(man) {
+        var r = Math.round(man);
+        var sign = r > 0 ? "+" : (r < 0 ? "−" : "");
+        return sign + Math.abs(r).toLocaleString("ja-JP") + "万円";
+      }
+
+      function getRank(s) {
+        if (s >= 82) return "S";
+        if (s >= 70) return "A";
+        if (s >= 56) return "B";
+        return "C";
+      }
+
+      function evaluateIntegrated(s) {
+        // 1. Supporter Trust & Engagement (0-100)
+        var transPts = s.transparencyLevel === "high" ? 26 : s.transparencyLevel === "mid" ? 14 : 4;
+        var progPts = (s.supporterPrograms ? s.supporterPrograms.length : 0) * 5.5;
+        var fundPts = (s.academyFundUnits / 5000) * 14;
+        var supporterScore = clamp(
+          34 + transPts + progPts + fundPts + (s.lateStadiumEnergy - 50) * 0.28,
+          20,
+          98
+        );
+
+        // FC Retention boost from transparency + ambassador + releaseSync
+        var hasAmbassador = s.supporterPrograms.indexOf("初観戦アンバサダー案内") !== -1;
+        var hasWelcome = s.supporterPrograms.indexOf("街ぐるみ移籍選手歓迎") !== -1;
+        var hasLateCheer = s.supporterPrograms.indexOf("終盤15分一斉応援演出") !== -1;
+        var hasReport = s.supporterPrograms.indexOf("アカデミー成果限定レポート") !== -1;
+
+        var fcLift = (s.transparencyLevel === "high" ? 1.8 : s.transparencyLevel === "mid" ? 0.8 : -0.6)
+          + (hasAmbassador ? 1.4 : 0)
+          + (s.releaseSync === "synced" ? 0.9 : 0)
+          + (s.commercialPush - 60) * 0.02;
+
+        // 2. Squad & On-pitch Endurance (0-100)
+        var scienceBonus = s.scienceOps === "full" ? 12 : 0;
+        var subBonus = clamp((66 - s.subTiming) * 0.65, -8, 13);
+        var lateEndurance = clamp(
+          54 + scienceBonus + subBonus - (s.pressIntensity - 65) * 0.35 + (s.lateStadiumEnergy - 60) * 0.16 + (hasLateCheer ? 5 : 0),
+          32,
+          96
+        );
+
+        var squadPower = clamp(
+          48 + (s.styleThreshold - 65) * 0.45 + (100 - s.horizonAllocation) * 0.14 + (lateEndurance - 60) * 0.35 + (hasWelcome ? 4 : 0),
+          25,
+          96
+        );
+
+        // Expected league points (38 matches, baseline ~ 44pt)
+        var predPoints = clamp(
+          Math.round(39 + (squadPower - 55) * 0.46 + (lateEndurance - 60) * 0.14 + (s.pressIntensity - 60) * 0.06),
+          32,
+          68
+        );
+
+        // 3. Business & Financial Loop (万円 / year)
+        var btocUplift = Math.round((s.commercialPush - 50) * 75 + fcLift * 650 + (s.releaseSync === "synced" ? 950 : 0));
+        var coSponsorRev = Math.round(s.coSponsors * 480);
+        var academyFundRev = Math.round(s.academyFundUnits * 0.85); // e.g. 8,500 yen net per passport
+        var youthResaleExpected = Math.round((s.youthRatio - 35) * 65 + (s.horizonAllocation - 45) * 35);
+
+        var annualNetCash = btocUplift + coSponsorRev + academyFundRev + s.netTransferBudget + Math.round(youthResaleExpected * 0.4);
+        var financeScore = clamp(50 + annualNetCash / 260, 18, 97);
+
+        var salesScore = clamp(
+          42 + (s.commercialPush - 45) * 0.4 + s.coSponsors * 2.4 + (s.releaseSync === "synced" ? 8 : 0) + (hasAmbassador ? 5 : 0),
+          20,
+          97
+        );
+
+        // 4. 10-Year Cumulative Asset Curve (Years 1..10, in 億円 or 万円)
+        var loopMultiplier = 1 + (s.horizonAllocation / 180) + (s.youthRatio / 240) + (supporterScore / 350);
+        var tenYearSeries = [];
+        var baselineSeries = [];
+        var cumInt = 0;
+        var cumBase = 0;
+        for (var y = 1; y <= 10; y++) {
+          var yearGain = (annualNetCash + youthResaleExpected * 0.8) * Math.pow(loopMultiplier, (y - 1) * 0.22);
+          cumInt += Math.max(800, yearGain);
+          cumBase += 1200 + (y <= 2 ? 400 : -150); // traditional erratic spending stagnates
+          tenYearSeries.push(Math.round(cumInt / 10000 * 10) / 10); // 億円
+          baselineSeries.push(Math.round(cumBase / 10000 * 10) / 10);
+        }
+        var tenYearAssetOku = tenYearSeries[9];
+
+        // Overall Club Score weighted by evalHorizon
+        var h = Number(s.evalHorizon) || 10;
+        var wLong = h === 10 ? 0.35 : h === 3 ? 0.25 : 0.12;
+        var wPitch = h === 1 ? 0.45 : 0.30;
+        var wFin = 0.25;
+        var wSup = 1 - wLong - wPitch - wFin;
+
+        var clubScore = clamp(
+          squadPower * wPitch + financeScore * wFin + supporterScore * wSup + (lateEndurance * 0.5 + salesScore * 0.5) * wLong,
+          20,
+          98
+        );
+
+        var verdict = {
+          level: "warn",
+          title: "統合診断：一部領域にボトルネックあり",
+          desc: "戦力・財務・サポーターの連動が一部途切れています。特に「透明性対話」または「夏季コンディショニング投資」を有効化すると全体最適が進みます。"
+        };
+
+        if (clubScore >= 76 && supporterScore >= 72 && annualNetCash >= 2000 && lateEndurance >= 70) {
+          verdict = {
+            level: "pos",
+            title: "統合診断：5者連携シナジー最大化（10年持続成長モデル）",
+            desc: "夏場の走力維持で勝点を積み上げつつ、育成リセール・共創スポンサー・サポーター参画が複利で回る理想的なクラブ設計です。"
+          };
+        } else if (predPoints < 43 || annualNetCash < -1500) {
+          verdict = {
+            level: "neg",
+            title: "統合診断：降格または財務超過リスク警戒",
+            desc: "短期勝点（予測" + predPoints + "pt）または年間キャッシュ収支（" + formatYen(annualNetCash) + "）が危険水域です。交代策・協賛枠・予算配分を再調整してください。"
+          };
+        }
+
+        return {
+          supporterScore: supporterScore,
+          fcLift: fcLift,
+          lateEndurance: Math.round(lateEndurance),
+          squadPower: squadPower,
+          predPoints: predPoints,
+          btocUplift: btocUplift,
+          coSponsorRev: coSponsorRev,
+          academyFundRev: academyFundRev,
+          youthResaleExpected: youthResaleExpected,
+          annualNetCash: annualNetCash,
+          financeScore: financeScore,
+          salesScore: salesScore,
+          tenYearSeries: tenYearSeries,
+          baselineSeries: baselineSeries,
+          tenYearAssetOku: tenYearAssetOku,
+          clubScore: clubScore,
+          clubRank: getRank(clubScore),
+          verdict: verdict,
+          flags: { hasAmbassador: hasAmbassador, hasWelcome: hasWelcome, hasLateCheer: hasLateCheer, hasReport: hasReport }
+        };
+      }
+
+      function renderRadarChart(ev) {
+        var svg = document.getElementById("radarSvg");
+        var cx = 165;
+        var cy = 140;
+        var r = 90;
+        var axes = [
+          { label: "戦力・スタイル", base: 58, cur: ev.squadPower },
+          { label: "終盤走力維持", base: 46, cur: ev.lateEndurance },
+          { label: "財務・循環資産", base: 52, cur: ev.financeScore },
+          { label: "営業・共創力", base: 54, cur: ev.salesScore },
+          { label: "サポ信頼・熱量", base: 50, cur: ev.supporterScore }
+        ];
+
+        var parts = [];
+        [0.25, 0.5, 0.75, 1].forEach(function (sc) {
+          var pts = [];
+          for (var i = 0; i < 5; i++) {
+            var ang = (-Math.PI / 2) + (i * 2 * Math.PI / 5);
+            pts.push((cx + Math.cos(ang) * r * sc).toFixed(1) + "," + (cy + Math.sin(ang) * r * sc).toFixed(1));
+          }
+          parts.push('<polygon points="' + pts.join(" ") + '" fill="none" stroke="#d9e1dd" stroke-width="1" />');
+        });
+
+        axes.forEach(function (ax, i) {
+          var ang = (-Math.PI / 2) + (i * 2 * Math.PI / 5);
+          parts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + Math.cos(ang) * r).toFixed(1) + '" y2="' + (cy + Math.sin(ang) * r).toFixed(1) + '" stroke="#d9e1dd" stroke-width="1" />');
+          var lx = cx + Math.cos(ang) * (r + 22);
+          var ly = cy + Math.sin(ang) * (r + 18);
+          var anc = Math.cos(ang) > 0.3 ? "start" : Math.cos(ang) < -0.3 ? "end" : "middle";
+          parts.push('<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="' + anc + '" font-size="11.5" font-weight="600" fill="#43554c">' + ax.label + '</text>');
+        });
+
+        function poly(key) {
+          return axes.map(function (ax, i) {
+            var ang = (-Math.PI / 2) + (i * 2 * Math.PI / 5);
+            var ratio = clamp(ax[key], 0, 100) / 100;
+            return (cx + Math.cos(ang) * r * ratio).toFixed(1) + "," + (cy + Math.sin(ang) * r * ratio).toFixed(1);
+          }).join(" ");
+        }
+
+        parts.push('<polygon points="' + poly("base") + '" fill="rgba(100, 116, 139, 0.16)" stroke="#64748b" stroke-width="2" />');
+        parts.push('<polygon points="' + poly("cur") + '" fill="rgba(0, 122, 51, 0.22)" stroke="#007a33" stroke-width="2.5" />');
+        svg.innerHTML = parts.join("");
+      }
+
+      function renderDecadeChart(ev) {
+        var svg = document.getElementById("decadeSvg");
+        var padL = 48;
+        var padR = 54;
+        var padT = 18;
+        var padB = 30;
+        var w = 460 - padL - padR;
+        var h = 200 - padT - padB;
+
+        var maxY = Math.max(5, Math.ceil(Math.max.apply(null, ev.tenYearSeries) * 1.15));
+        function mapX(i) { return padL + (i / 9) * w; }
+        function mapY(v) { return padT + h - (clamp(v, 0, maxY) / maxY) * h; }
+
+        var parts = [];
+        [0, 0.5, 1].forEach(function (r) {
+          var v = maxY * r;
+          var y = mapY(v);
+          parts.push('<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (460 - padR) + '" y2="' + y.toFixed(1) + '" stroke="#e5ebe8" stroke-width="1" />');
+          parts.push('<text x="' + (padL - 6) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#64776d">' + v.toFixed(1) + '億</text>');
+        });
+
+        var basePts = ev.baselineSeries.map(function (v, i) { return mapX(i).toFixed(1) + "," + mapY(v).toFixed(1); }).join(" ");
+        var curPts = ev.tenYearSeries.map(function (v, i) { return mapX(i).toFixed(1) + "," + mapY(v).toFixed(1); }).join(" ");
+        var areaPts = mapX(0).toFixed(1) + "," + mapY(0).toFixed(1) + " " + curPts + " " + mapX(9).toFixed(1) + "," + mapY(0).toFixed(1);
+
+        parts.push('<polygon points="' + areaPts + '" fill="rgba(0, 122, 51, 0.12)" />');
+        parts.push('<polyline points="' + basePts + '" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3" />');
+        parts.push('<polyline points="' + curPts + '" fill="none" stroke="#007a33" stroke-width="2.6" />');
+
+        parts.push('<text x="' + (mapX(9) + 5).toFixed(1) + '" y="' + (mapY(ev.tenYearSeries[9]) + 4).toFixed(1) + '" font-size="11" font-weight="700" fill="#007a33">' + ev.tenYearSeries[9].toFixed(1) + '億円</text>');
+        parts.push('<text x="' + (mapX(9) + 5).toFixed(1) + '" y="' + (mapY(ev.baselineSeries[9]) + 4).toFixed(1) + '" font-size="10.5" font-weight="600" fill="#64748b">' + ev.baselineSeries[9].toFixed(1) + '億</text>');
+
+        [0, 2, 4, 6, 9].forEach(function (i) {
+          parts.push('<text x="' + mapX(i).toFixed(1) + '" y="' + (padT + h + 18) + '" text-anchor="middle" font-size="10.5" fill="#64776d">' + (i + 1) + '年目</text>');
+        });
+
+        svg.innerHTML = parts.join("");
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function updateUI() {
+        var s = state;
+        var ev = evaluateIntegrated(s);
+
+        // Role focus highlight
+        document.querySelectorAll("[data-role-panel]").forEach(function (p) {
+          var r = p.getAttribute("data-role-panel");
+          p.classList.toggle("focused-role", focusRole !== "all" && r === focusRole);
+          p.classList.toggle("dimmed-role", focusRole !== "all" && r !== focusRole);
+        });
+        document.querySelectorAll("[data-focus]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-focus") === focusRole);
+        });
+
+        // Inputs sync
+        document.getElementById("planTitle").value = s.planTitle;
+        document.getElementById("horizonAllocation").value = s.horizonAllocation;
+        document.getElementById("horizonAllocationVal").textContent = "長期育成 " + s.horizonAllocation + "% / 即戦力 " + (100 - s.horizonAllocation) + "%";
+        document.getElementById("youthRatio").value = s.youthRatio;
+        document.getElementById("youthRatioVal").textContent = s.youthRatio + "%";
+        document.getElementById("styleThreshold").value = s.styleThreshold;
+        document.getElementById("styleThresholdVal").textContent = s.styleThreshold;
+        document.getElementById("netTransferBudget").value = s.netTransferBudget;
+        document.getElementById("netTransferBudgetVal").textContent = formatYen(s.netTransferBudget);
+        document.getElementById("commercialPush").value = s.commercialPush;
+        document.getElementById("commercialPushVal").textContent = s.commercialPush;
+        document.getElementById("coSponsors").value = s.coSponsors;
+        document.getElementById("coSponsorsVal").textContent = s.coSponsors + "社";
+        document.getElementById("pressIntensity").value = s.pressIntensity;
+        document.getElementById("pressIntensityVal").textContent = s.pressIntensity;
+        document.getElementById("subTiming").value = s.subTiming;
+        document.getElementById("subTimingVal").textContent = s.subTiming + "分";
+        document.getElementById("lateStadiumEnergy").value = s.lateStadiumEnergy;
+        document.getElementById("lateStadiumEnergyVal").textContent = s.lateStadiumEnergy;
+        document.getElementById("academyFundUnits").value = s.academyFundUnits;
+        document.getElementById("academyFundUnitsVal").textContent = s.academyFundUnits.toLocaleString("ja-JP") + "口";
+        document.getElementById("executiveNote").value = s.executiveNote;
+
+        ["evalHorizon", "releaseSync", "scienceOps", "transparencyLevel"].forEach(function (grp) {
+          document.querySelectorAll('[data-group="' + grp + '"] .choice-btn').forEach(function (btn) {
+            btn.classList.toggle("active", btn.getAttribute("data-val") === s[grp]);
+          });
+        });
+
+        document.querySelectorAll("#supporterPrograms .tag-btn").forEach(function (btn) {
+          btn.classList.toggle("active", s.supporterPrograms.indexOf(btn.getAttribute("data-sp")) !== -1);
+        });
+
+        // KPIs
+        var hLabel = s.evalHorizon === "10" ? "10年長期" : s.evalHorizon === "3" ? "3年中期" : "来季1年";
+        document.getElementById("horizonBadge").textContent = "評価時間軸：" + hLabel;
+        document.getElementById("kpiClubScore").textContent = ev.clubScore.toFixed(1);
+        var rankEl = document.getElementById("kpiClubRank");
+        rankEl.textContent = "ランク " + ev.clubRank;
+        rankEl.className = "kpi-delta " + (ev.clubScore >= 70 ? "tone-pos" : "tone-warn");
+        document.getElementById("kpiClubNote").textContent = "5者統合指数 · 従来比 +" + (ev.clubScore - 52).toFixed(1) + "pt";
+
+        document.getElementById("kpiPoints").textContent = ev.predPoints + " pt";
+        var lateEl = document.getElementById("kpiLateGoal");
+        lateEl.textContent = "終盤走力 " + ev.lateEndurance + "%";
+        lateEl.className = "kpi-delta " + (ev.lateEndurance >= 70 ? "tone-pos" : "tone-warn");
+        var band = ev.predPoints >= 56 ? "3〜6位（上位争い）" : ev.predPoints >= 48 ? "7〜12位（J1安定残留）" : ev.predPoints >= 42 ? "14〜17位（残留圏際）" : "18〜20位（自動降格危険）";
+        document.getElementById("kpiRankBand").textContent = "想定順位帯：" + band;
+
+        document.getElementById("kpiAnnualCash").textContent = formatYen(ev.annualNetCash);
+        var assetEl = document.getElementById("kpiTenYearAsset");
+        assetEl.textContent = "10年資産 +" + ev.tenYearAssetOku.toFixed(1) + "億円";
+        assetEl.className = "kpi-delta " + (ev.annualNetCash >= 0 ? "tone-pos" : "tone-neg");
+        document.getElementById("kpiCashNote").textContent = "共創協賛 " + formatYen(ev.coSponsorRev) + " ＋ 育成パス " + formatYen(ev.academyFundRev);
+
+        document.getElementById("kpiSupporterTrust").textContent = ev.supporterScore.toFixed(1);
+        var fcEl = document.getElementById("kpiFcRetention");
+        fcEl.textContent = "FC継続率 " + (ev.fcLift >= 0 ? "+" : "−") + Math.abs(ev.fcLift).toFixed(1) + "%";
+        fcEl.className = "kpi-delta " + (ev.fcLift >= 0 ? "tone-pos" : "tone-neg");
+        document.getElementById("kpiSupporterNote").textContent = "説明会：" + (s.transparencyLevel === "high" ? "毎ウィンドウ実施" : s.transparencyLevel === "mid" ? "年1回" : "通常") + " · 共創" + s.supporterPrograms.length + "施策";
+
+        var vBox = document.getElementById("verdictBox");
+        vBox.className = "verdict-box verdict-" + ev.verdict.level;
+        document.getElementById("verdictTitle").textContent = ev.verdict.title;
+        document.getElementById("verdictMeta").textContent = "総合 " + ev.clubScore.toFixed(1) + "点 / 予測 " + ev.predPoints + "pt";
+        document.getElementById("verdictDesc").textContent = ev.verdict.desc;
+
+        renderRadarChart(ev);
+        renderDecadeChart(ev);
+
+        var synRows = [
+          ["編制 × 営業（年内発表＋48hグッズ）", s.releaseSync === "synced" ? "+950万円 / FC+0.9%" : "機会損失リスク", "BtoC興行・MD"],
+          ["編制 × サポーター（透明性対話＋育成パス）", formatYen(ev.academyFundRev) + " / 信頼" + Math.round(ev.supporterScore), "育成投資・継続率"],
+          ["監督 × サポーター（" + s.subTiming + "分交代＋75分熱量）", "終盤走力 " + ev.lateEndurance + "%", "後半勝点・残留力"],
+          ["営業 × 編制（強化共創パートナー" + s.coSponsors + "社）", formatYen(ev.coSponsorRev), "夏季・科学補強原資"]
+        ];
+        document.getElementById("synergyTableBody").innerHTML = synRows.map(function (r) {
+          return '<tr><td>' + escapeHtml(r[0]) + '</td><td class="num tone-pos">' + escapeHtml(r[1]) + '</td><td class="num">' + escapeHtml(r[2]) + '</td></tr>';
+        }).join("");
+
+        renderIntegratedReport(s, ev, band, hLabel);
+        renderComparisonTable();
+        persistState();
+      }
+
+      function renderIntegratedReport(s, ev, band, hLabel) {
+        var today = new Date();
+        var dStr = today.getFullYear() + "年" + (today.getMonth() + 1) + "月" + today.getDate() + "日";
+        document.getElementById("reportTitle").textContent = "湘南ベルマーレ 統合戦略会議資料：" + (s.planTitle || "統合プラン");
+        document.getElementById("reportSubtitle").textContent = "出席：オーナー／編制部長／営業部長／監督／サポーター連携担当 · 作成：" + dStr + " · 時間軸：" + hLabel;
+
+        var overviewRows = [
+          ["総合評価 ／ クラブ診断", "<strong>" + ev.clubScore.toFixed(1) + "点（ランク" + ev.clubRank + "）</strong> · " + escapeHtml(ev.verdict.title)],
+          ["競技目標 ／ 予測勝点", "予測勝点 <strong>" + ev.predPoints + "pt</strong>（" + band + "｜後半75分走力維持 " + ev.lateEndurance + "%）"],
+          ["財務・10年資産インパクト", "年間純キャッシュ <strong>" + formatYen(ev.annualNetCash) + "</strong> · 10年累積価値 <strong>+" + ev.tenYearAssetOku.toFixed(1) + "億円</strong>"],
+          ["サポーター連携効果", "信頼指数 <strong>" + ev.supporterScore.toFixed(1) + "点</strong> · FC継続率 " + (ev.fcLift >= 0 ? "+" : "−") + Math.abs(ev.fcLift).toFixed(1) + "% · 育成パス " + s.academyFundUnits.toLocaleString("ja-JP") + "口"]
+        ];
+        document.getElementById("reportOverviewBody").innerHTML = overviewRows.map(function (r) {
+          return "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td></tr>";
+        }).join("");
+
+        document.getElementById("reportGmBody").innerHTML =
+          "<ul>" +
+          "<li><strong>長期配分：</strong>育成・科学基盤 " + s.horizonAllocation + "% / 即戦力 " + (100 - s.horizonAllocation) + "%</li>" +
+          "<li><strong>タレントOS：</strong>23歳以下枠 " + s.youthRatio + "%・スタイル適合基準 " + s.styleThreshold + "点</li>" +
+          "<li><strong>リセール循環：</strong>中長期期待移籍金 " + formatYen(ev.youthResaleExpected) + "（ネット枠 " + formatYen(s.netTransferBudget) + "）</li>" +
+          "</ul>";
+
+        document.getElementById("reportOpsBody").innerHTML =
+          "<ul>" +
+          "<li><strong>夏場失速対策：</strong>" + (s.scienceOps === "full" ? "GPS疲労可視化＋夏季ローテ基準適用" : "通常運用") + "、" + s.subTiming + "分積極交代（プレス強度" + s.pressIntensity + "）</li>" +
+          "<li><strong>営業共創：</strong>強化テーマ協賛 " + s.coSponsors + "社（" + formatYen(ev.coSponsorRev) + "）＋ BtoC増収 " + formatYen(ev.btocUplift) + "</li>" +
+          "<li><strong>同期ルール：</strong>" + (s.releaseSync === "synced" ? "年内発表＋48時間以内グッズ予約開始" : "通常リリース") + "</li>" +
+          "</ul>";
+
+        document.getElementById("reportSupBody").innerHTML =
+          "<ul>" +
+          "<li><strong>透明性対話：</strong>" + (s.transparencyLevel === "high" ? "毎ウィンドウ編制説明会を実施" : s.transparencyLevel === "mid" ? "年1回報告会" : "リリースのみ") + "</li>" +
+          "<li><strong>終盤一体感：</strong>後半75分〜スタジアム熱量連動（強度 " + s.lateStadiumEnergy + "）</li>" +
+          "<li><strong>共創施策：</strong>" + escapeHtml(s.supporterPrograms.length ? s.supporterPrograms.join("／") : "未選択") + "</li>" +
+          "</ul>";
+
+        document.getElementById("reportMemoBody").textContent = s.executiveNote || "（合意メモ未入力）";
+      }
+
+      function renderComparisonTable() {
+        document.getElementById("savedCountText").textContent = "比較候補：" + savedPlans.length + "件保存";
+        var tbody = document.getElementById("compareTableBody");
+        if (savedPlans.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" style="color: var(--text-muted); text-align: center; padding: 18px;">「比較リストに追加」を押すと、複数パターンの1年・10年成果をここで比較できます。</td></tr>';
+          return;
+        }
+        tbody.innerHTML = savedPlans.map(function (item, idx) {
+          var ev = evaluateIntegrated(item);
+          return (
+            "<tr>" +
+            "<td><strong>" + escapeHtml(item.planTitle) + "</strong><br><span style='font-size:12px;color:var(--text-muted);'>" + item.evalHorizon + "年軸 · 育成" + item.horizonAllocation + "%</span></td>" +
+            '<td class="num">' + ev.clubScore.toFixed(1) + " (" + ev.clubRank + ")</td>" +
+            '<td class="num">' + ev.predPoints + " pt</td>" +
+            '<td class="num ' + (ev.annualNetCash >= 0 ? "tone-pos" : "tone-neg") + '">' + formatYen(ev.annualNetCash) + "</td>" +
+            '<td class="num tone-pos">+' + ev.tenYearAssetOku.toFixed(1) + "億円</td>" +
+            '<td class="num">' + ev.supporterScore.toFixed(1) + "</td>" +
+            '<td class="no-print"><button type="button" class="seg-btn" data-load-idx="' + idx + '">読込</button> <button type="button" class="seg-btn" data-del-idx="' + idx + '">削除</button></td>' +
+            "</tr>"
+          );
+        }).join("");
+      }
+
+      function buildPlainTextReport() {
+        var s = state;
+        var ev = evaluateIntegrated(s);
+        return [
+          "==================================================",
+          "湘南ベルマーレ 統合クラブ戦略・5者合意資料",
+          "==================================================",
+          "プラン名：" + s.planTitle,
+          "クラブ総合評価：" + ev.clubScore.toFixed(1) + "点（ランク" + ev.clubRank + "）",
+          "予測勝点：" + ev.predPoints + "pt / 後半75分走力維持：" + ev.lateEndurance + "%",
+          "年間純キャッシュ余剰：" + formatYen(ev.annualNetCash) + " / 10年累積価値：+" + ev.tenYearAssetOku.toFixed(1) + "億円",
+          "サポーター信頼指数：" + ev.supporterScore.toFixed(1) + "点（FC継続率 " + (ev.fcLift >= 0 ? "+" : "−") + Math.abs(ev.fcLift).toFixed(1) + "%）",
+          "",
+          "■ 役割別設定概要",
+          "・オーナー：長期育成 " + s.horizonAllocation + "% / 即戦力 " + (100 - s.horizonAllocation) + "%（評価軸 " + s.evalHorizon + "年）",
+          "・編制部長：23歳以下枠 " + s.youthRatio + "% / スタイル基準 " + s.styleThreshold + " / ネット予算 " + formatYen(s.netTransferBudget),
+          "・営業部長：興行・MD強度 " + s.commercialPush + " / 強化共創パートナー " + s.coSponsors + "社",
+          "・監督：ハイプレス " + s.pressIntensity + " / 積極交代 " + s.subTiming + "分 / 科学運用：" + s.scienceOps,
+          "・サポーター連携：育成パス " + s.academyFundUnits + "口 / 終盤熱量 " + s.lateStadiumEnergy + " / " + s.supporterPrograms.join("・"),
+          "",
+          "■ 5者合意メモ",
+          s.executiveNote
+        ].join("\n");
+      }
+
+      function showFeedback(msg) {
+        var el = document.getElementById("feedbackMsg");
+        el.textContent = msg;
+        clearTimeout(showFeedback._t);
+        showFeedback._t = setTimeout(function () { el.textContent = ""; }, 3500);
+      }
+
+      function persistState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function persistSaved() {
+        try { localStorage.setItem(COMPARE_KEY, JSON.stringify(savedPlans)); } catch (e) {}
+      }
+
+      function restoreStorage() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              Object.assign(state, parsed);
+              if (!Array.isArray(state.supporterPrograms)) state.supporterPrograms = [];
+            }
+          }
+          var comp = localStorage.getItem(COMPARE_KEY);
+          if (comp) {
+            var arr = JSON.parse(comp);
+            if (Array.isArray(arr)) savedPlans = arr;
+          }
+        } catch (e) {}
+      }
+
+      // Bind sliders
+      [
+        "horizonAllocation", "youthRatio", "styleThreshold", "netTransferBudget",
+        "commercialPush", "coSponsors", "pressIntensity", "subTiming",
+        "lateStadiumEnergy", "academyFundUnits"
+      ].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", function (e) {
+          state[id] = Number(e.target.value);
+          updateUI();
+        });
+      });
+
+      ["planTitle", "executiveNote"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", function (e) {
+          state[id] = e.target.value;
+          updateUI();
+        });
+      });
+
+      ["evalHorizon", "releaseSync", "scienceOps", "transparencyLevel"].forEach(function (grp) {
+        document.querySelector('[data-group="' + grp + '"]').addEventListener("click", function (e) {
+          var btn = e.target.closest(".choice-btn");
+          if (!btn) return;
+          state[grp] = btn.getAttribute("data-val");
+          updateUI();
+        });
+      });
+
+      document.getElementById("supporterPrograms").addEventListener("click", function (e) {
+        var btn = e.target.closest(".tag-btn");
+        if (!btn) return;
+        var sp = btn.getAttribute("data-sp");
+        var idx = state.supporterPrograms.indexOf(sp);
+        if (idx === -1) state.supporterPrograms.push(sp);
+        else state.supporterPrograms.splice(idx, 1);
+        updateUI();
+      });
+
+      document.querySelectorAll("[data-focus]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          focusRole = btn.getAttribute("data-focus");
+          updateUI();
+        });
+      });
+
+      document.querySelectorAll("[data-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-preset");
+          if (!PRESETS[key]) return;
+          state = cloneObj(PRESETS[key]);
+          document.querySelectorAll("[data-preset]").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          updateUI();
+          showFeedback("統合シナリオ「" + btn.textContent + "」を読み込みました。");
+        });
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", function () {
+        state = cloneObj(PRESETS.decadeLoop);
+        focusRole = "all";
+        document.querySelectorAll("[data-preset]").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-preset") === "decadeLoop");
+        });
+        updateUI();
+        showFeedback("初期統合モデルにリセットしました。");
+      });
+
+      document.getElementById("saveCompareBtn").addEventListener("click", function () {
+        savedPlans.push(cloneObj(state));
+        persistSaved();
+        renderComparisonTable();
+        showFeedback("比較リストに追加しました（全" + savedPlans.length + "件）。");
+      });
+
+      document.getElementById("compareTableBody").addEventListener("click", function (e) {
+        var loadBtn = e.target.closest("[data-load-idx]");
+        if (loadBtn) {
+          var idx = Number(loadBtn.getAttribute("data-load-idx"));
+          if (savedPlans[idx]) {
+            state = cloneObj(savedPlans[idx]);
+            if (!Array.isArray(state.supporterPrograms)) state.supporterPrograms = [];
+            updateUI();
+            showFeedback("保存プランを読み込みました。");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+          return;
+        }
+        var delBtn = e.target.closest("[data-del-idx]");
+        if (delBtn) {
+          savedPlans.splice(Number(delBtn.getAttribute("data-del-idx")), 1);
+          persistSaved();
+          renderComparisonTable();
+          showFeedback("比較リストから1件削除しました。");
+        }
+      });
+
+      document.getElementById("clearCompareBtn").addEventListener("click", function () {
+        savedPlans = [];
+        persistSaved();
+        renderComparisonTable();
+        showFeedback("比較リストをクリアしました。");
+      });
+
+      function doPrint() { window.print(); }
+      document.getElementById("headerPrintBtn").addEventListener("click", doPrint);
+      document.getElementById("printReportBtn").addEventListener("click", doPrint);
+
+      document.getElementById("copyReportBtn").addEventListener("click", function () {
+        var txt = buildPlainTextReport();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            showFeedback("統合サマリーをクリップボードにコピーしました。");
+          }, function () { fallbackCopy(txt); });
+        } else {
+          fallbackCopy(txt);
+        }
+      });
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showFeedback("統合サマリーをコピーしました。");
+        } catch (err) {
+          showFeedback("コピーに失敗しました。印刷またはHTML保存をご利用ください。");
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById("downloadReportBtn").addEventListener("click", function () {
+        var title = document.getElementById("reportTitle").textContent;
+        var subtitle = document.getElementById("reportSubtitle").textContent;
+        var ov = document.getElementById("reportOverviewBody").innerHTML;
+        var gm = document.getElementById("reportGmBody").innerHTML;
+        var ops = document.getElementById("reportOpsBody").innerHTML;
+        var sup = document.getElementById("reportSupBody").innerHTML;
+        var memo = escapeHtml(state.executiveNote || "");
+
+        var docHtml = [
+          '<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
+          '<title>' + escapeHtml(title) + '</title>',
+          '<style>body{font-family:"Hiragino Kaku Gothic ProN","BIZ UDPGothic","Yu Gothic",sans-serif;max-width:920px;margin:32px auto;padding:0 20px;color:#101b16;line-height:1.65;}',
+          'h1{font-size:22px;border-bottom:3px solid #007a33;padding-bottom:8px;margin-bottom:6px;}',
+          '.meta{font-size:13px;color:#64776d;margin-bottom:18px;}',
+          'table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}',
+          'th,td{border:1px solid #d9e1dd;padding:10px 12px;text-align:left;}',
+          'th{background:#eff3f1;width:32%;}',
+          '.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px;}',
+          'h2{font-size:15.5px;color:#003b73;border-bottom:1px solid #d9e1dd;padding-bottom:6px;}',
+          '@media(max-width:760px){.grid{grid-template-columns:1fr;}}</style></head><body>',
+          '<h1>' + escapeHtml(title) + '</h1>',
+          '<div class="meta">' + escapeHtml(subtitle) + '</div>',
+          '<table><tbody>' + ov + '</tbody></table>',
+          '<div class="grid"><div><h2>オーナー・編制</h2>' + gm + '</div><div><h2>営業・現場</h2>' + ops + '</div><div><h2>サポーター連携</h2>' + sup + '</div></div>',
+          '<div style="margin-top:18px;"><h2>5者合意メモ・実行ロードマップ</h2><p>' + memo + '</p></div>',
+          '</body></html>'
+        ].join("");
+
+        var blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "bellmare_integrated_strategy.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showFeedback("統合資料（HTMLファイル）をダウンロードしました。");
+      });
+
+      restoreStorage();
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
+```
